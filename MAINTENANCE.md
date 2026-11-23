@@ -98,6 +98,12 @@
 
 分别编辑 `research_focus`、`experience`、`education` 和 `service` 数组。每一项均提供英文与中文字段；新增内容时请同步维护两种语言。
 
+## 添加双语博客
+
+在 `src/blog/posts/` 下为每篇文章建一个目录，目录名即永久链接中的文章名称。复制首篇的 `meta.json`，填写 ISO 日期、两种语言的标题、摘要、标签和引用列表。正文分别写入 `zh.html` 和 `en.html`。两种语言的二级标题使用相同的英文 id，目录与语言切换就能定位同一节。正文用 `[1,2]` 引用列表中从 1 开始的条目。
+
+`npm run dev` 与 `npm run build` 启动前会生成按日期倒序排列的索引和双语静态页。修改文章时可在 `src/` 下重新运行 `node blog/build.mjs` 刷新预览。发布时将 `dist/blog/` 同步到根目录 `blog/`。英文入口为 `/blog/`，中文入口为 `/blog/zh/`。
+
 ## 如何构建与发布
 
 ```bash

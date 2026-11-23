@@ -77,6 +77,9 @@ export default function Home() {
                   {item.label}
                 </a>
               ))}
+              <a href={zh ? "/blog/zh/" : "/blog/"} className="border-b-2 border-transparent py-2 text-muted-foreground transition-colors hover:text-primary">
+                {zh ? "博客" : "Blog"}
+              </a>
             </nav>
             <LanguageToggle language={language} onChange={setLanguage} />
           </div>

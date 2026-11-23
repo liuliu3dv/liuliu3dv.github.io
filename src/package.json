@@ -4,6 +4,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "predev": "node blog/build.mjs",
+    "prebuild": "node blog/build.mjs",
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",

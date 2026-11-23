@@ -1,0 +1,78 @@
+<p>Several friends sent me the same clip over the weekend. Tesla’s Reality View turns a drive into something that looks uncannily like GTA. After spending an afternoon reading the release notes and talking them through with my team, I kept coming back to a question the clip itself cannot answer. How much can a car learn about the world before it ever learns to drive?</p>
+
+<p>V12 brought end-to-end learning to the foreground of Tesla’s driving stack. What interests me about V15 is the decision to train a vision encoder on internet video and share it across cars and robots. That gives a concrete engineering form to a longstanding research question about physical AI: which parts of seeing can different machines learn together?</p>
+
+<h2 id="architecture">What Tesla disclosed about V15</h2>
+
+<p>Three details in Tesla’s announcement, release notes and subsequent technical explanation matter for this discussion.[1,2,3]</p>
+
+<ol>
+<li><strong>A shared visual encoder.</strong> Tesla says it trained the upgraded encoder on millions of internet videos to improve generalization and data efficiency, and that FSD, Robotaxi and Optimus share it. Musk calls it the Universal Vision Encoder (UVE).</li>
+<li><strong>A live, generated view.</strong> A separate model reads the visual features and renders the surroundings from a virtual viewpoint. Timing matters here. In our work on embodied systems, we distinguish slower deliberation with a vision-language model (System 2) from the fast perception, prediction and response that an unfolding physical interaction demands (System 1).</li>
+<li><strong>A reported change in driving performance.</strong> Tesla reports a 25-fold improvement in its critical intervention rate. The notes give no absolute rates, comparison baseline, mileage or event-adjudication protocol. The multiplier alone cannot yield a distance between interventions or isolate the contribution of the encoder.[2]</li>
+</ol>
+
+<p>Musk describes two branches that consume the same recent sequence of visual features.[3]</p>
+
+<p class="model-path">Camera observations → UVE features → driving actions / generated Reality View</p>
+
+<p>A driving model with about three billion parameters produces actions. A separate generator with roughly one billion parameters produces the display. Musk describes the latter as a conditional mean-flow model: it adds noise to the previous rendering and denoises it using recent encoder features. He puts the UVE at about 18 Hz and the output at eight-frame chunks played at 36 frames per second, with the computation spread across four cycles. He also notes a visible lag. Neither figure specifies how frequently the vehicle issues control commands.[3]</p>
+
+<p>There is a larger world model off the vehicle. Musk says Tesla had it in 2025 and uses it to generate synthetic data. Tesla’s Julian Ibarz adds that Autopilot and Optimus share the larger model and that it plays an important role in 3D labeling for Optimus. These statements describe a different use of world modeling from the live display. The on-board connection we can trace is the shared visual input to the driving and rendering branches.[3,4]</p>
+
+<h2 id="internet-video">What a car can learn away from the road</h2>
+
+<p>A fleet is a remarkable instrument for collecting driving experience. It also has a particular point of view. A windshield camera records pedestrians crossing a street much more often than it records what a person does just before stepping out from behind a parked van. As researchers work toward Level 4 driving, another mile on a familiar road may contribute little evidence about a rare interaction.</p>
+
+<p><strong>Driving is a specialized task. Much of the knowledge it draws on is common to other physical tasks.</strong> A camera in a kitchen can record a person reaching past an obstacle. A handheld camera moving through a crowd reveals how depth, occlusion and apparent motion fit together. Internet video changes the distribution of situations a model can observe. Whether the extra coverage improves what a car actually does in rare situations is a question for closed-loop evaluation.</p>
+
+<p>World-action models (WAMs) offer three related pieces of evidence. DreamZero starts from a pretrained video model, predicts video and actions jointly, and evaluates policies on unfamiliar tasks. Dyna-2 asks how prediction metrics change on held-out robot data as training on first-person human video scales. In our Ego4WAM work, we combine egocentric human video with robot data and evaluate policies both in simulation and on hardware. These are different tests. Together they make a case for studying what transfers from human interaction footage even when it carries no robot action labels.[5,6,7]</p>
+
+<p>I find it helpful to think about three sources of experience:</p>
+
+<ul>
+<li><strong>Internet video</strong> supplies broad coverage of appearance, space and motion.</li>
+<li><strong>Human interaction video</strong> shows how actions serve goals and how objects respond.</li>
+<li><strong>Data from the target machine</strong> grounds that knowledge in its own dynamics, control signals and feedback.</li>
+</ul>
+
+<p>Separating the acquisition of general world knowledge from the acquisition of a particular motor skill gives us a way to scale the first while concentrating scarce interaction data where it matters most.</p>
+
+<h2 id="representation">A shared encoder needs the right prediction target</h2>
+
+<p>Recognition, 3D reconstruction, synthesis and control have traditionally rewarded different visual features. A representation that captures an object’s category might discard its exact position. A gripper approaching the rim of a cup needs both. A useful common encoder would have to preserve semantics, geometry, motion and the cues that tell an agent how an object might respond to contact.</p>
+
+<p>Reality View brings representation autoencoders (RAEs) to mind. An RAE pairs a pretrained representation encoder with a learned decoder, allowing features originally learned for visual understanding to support generation. The resemblance is in what one can read out of the features. In Tesla’s demonstration, many objects remain coherent as the virtual viewpoint moves. A good-looking change of viewpoint tells us little about metric error behind an occluder or the objective used to train UVE.[1,8]</p>
+
+<p><strong>Here is my research hypothesis.</strong> Tesla’s release does not specify UVE’s objectives or their order. If I were building such an encoder, I would test two stages:</p>
+
+<ol>
+<li><strong>Give the features spatial structure.</strong> Geometry, segmentation and optical flow provide complementary supervision. I would start with a geometry backbone and bring in multi-view semantics. Our IGGT4D work illustrates one design choice: update camera motion, scene geometry and object identity together as new frames arrive.[9]</li>
+<li><strong>Use unlabeled video to expand coverage.</strong> DINO-style self-distillation and JEPA-style feature prediction offer plausible objectives. I am particularly interested in learning what to predict while training the predictor. REPA-E explores joint tuning in image diffusion. I would take that idea into video and let a future-state prediction objective shape the latent space. In our ReWAM work, action gradients shape a compact world state and the model learns transitions between states. An open question is how to give such a state a stronger 3D prior.[10,11,12,13]</li>
+</ol>
+
+<p>Language models have a comparatively convenient target. Next-token prediction turns ordinary text into supervision. In <em>Perplexity and Intelligence</em>, Jakub Pachocki considers the relationship between improved compression during pretraining and downstream capability, while acknowledging the distance between perplexity and any particular task. For video, we also have to decide which aspects of an observation are worth predicting.[14]</p>
+
+<p>Consider a cup slipping towards the edge of a table. A pixel loss can devote considerable capacity to the moving reflection on the glaze. A representation that abstracts too aggressively may discard the few millimeters of displacement that matter for catching it. <strong>The representation determines which changes the predictor can see. The prediction objective, in turn, shapes the representation.</strong></p>
+
+<p>This is the question I would put to large-scale video self-supervision as vision-language models continue to improve. Can video supply physical knowledge that image-text supervision is unlikely to teach, and do those gains keep transferring to interaction as the amount of video grows?</p>
+
+<h2 id="prediction">Rendering a scene, predicting a state, choosing an action</h2>
+
+<p>Reality View gives us a window into what can be reconstructed from the features used for driving. The independent rendering branch is an important detail. Tracking a partly occluded car on a display is one readout. Deciding when to slow down requires an estimate of where that car may emerge and how soon it could cross one’s path.[3]</p>
+
+<p>My view is that a policy can reason about those possible futures in a representation that preserves the relevant motion and uncertainty, without paying the cost of rendering every frame. Tesla has disclosed too little about its driving branch to tell whether it makes predictions this way.</p>
+
+<p>I see three roles for video generation in physical AI: learning from prediction, creating training experience, and exploring possible outcomes to inform control. Each needs a different test. For the last of them, the question is whether a machine facing an unfamiliar situation chooses a better action.</p>
+
+<h2 id="embodiments">What can FSD and Optimus share?</h2>
+
+<p>Sharing an encoder across FSD, Robotaxi and Optimus may be V15’s most consequential design choice. A car and a manipulator can both benefit from recognizing that an object continues moving behind an occluder. Braking before it reappears and reaching to catch it require very different dynamics, actuators and feedback.</p>
+
+<p>A common encoder gives different products a chance to share learned capabilities as well as infrastructure. Each machine still needs interaction data matched to its body and control loop. If transfer holds up in both directions, fleet observations, robot experience, internet video and world models could contribute to a common learning system. That is a longer-term possibility to test.</p>
+
+<h2 id="outlook">Two questions I’m taking away</h2>
+
+<p>Can a visual representation retain enough physical detail to serve different scenes, tasks and bodies? Can self-supervision keep improving that representation as video data grows, with gains we can measure in real interaction?</p>
+
+<p>Those questions give 3D vision, vision-language models, video generation and action learning a common test. A model may synthesize a convincing scene or score well at a familiar task. I want to know which part of what it learned another machine can use in a situation neither has seen. That is the shift I see in V15: from scaling experience of a particular task toward scaling experience of the physical world.</p>

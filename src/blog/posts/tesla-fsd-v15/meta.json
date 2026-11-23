@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-24",
+  "en": {
+    "title": "Tesla FSD V15: Towards a General-Purpose Visual Foundation Model for Physical AI",
+    "summary": "What can a car learn about the world before it ever learns to drive? Tesla’s shared vision encoder offers a way to think about video pretraining, robot learning and the gap between rendering a scene and acting in it.",
+    "tags": [
+      "Physical AI",
+      "Visual representation learning",
+      "World models"
+    ]
+  },
+  "zh": {
+    "title": "Tesla FSD V15 深度解读：迈向通用物理视觉基础模型",
+    "summary": "驾驶所需要的世界知识，有多少可以从驾驶之外学到？从 Tesla 的共享视觉编码器出发，讨论互联网视频预训练、机器人学习，以及生成场景与做出动作之间的距离。",
+    "tags": [
+      "Physical AI",
+      "视觉表征学习",
+      "世界模型"
+    ]
+  },
+  "references": [
+    [
+      "Tesla · FSD V15 rollout & Reality View",
+      "https://x.com/Tesla/status/2124222447855743019",
+      "https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/"
+    ],
+    [
+      "Tesla Super Intelligence · FSD V15 release notes",
+      "https://x.com/TeslaSI/status/2124223658680061958",
+      "https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/"
+    ],
+    [
+      "Elon Musk · Reality View architecture and timing",
+      "https://x.com/elonmusk/status/2124458557525397780",
+      "https://www.notateslaapp.com/news/5068/how-teslas-fsd-v15-reality-view-actually-works-video"
+    ],
+    [
+      "Julian Ibarz · Shared world model and Optimus 3D labeling",
+      "https://x.com/julianibarz/status/2124559848444694824",
+      "https://roboticsweekly.news/stories/tesla-world-model-shared-autopilot-optimus-diffusion-visualization"
+    ],
+    [
+      "DreamZero · World Action Models Are Zero-shot Policies",
+      "https://dreamzero0.github.io/"
+    ],
+    [
+      "Dyna-2 · A 1-Million-Hour Scaling Law for World-Action Models",
+      "https://www.dyna.co/dyna-2"
+    ],
+    [
+      "Ego4WAM · What Matters When Scaling Egocentric Human Data for Robot Learning?",
+      "https://sunzhihao18.github.io/Ego4WAM/"
+    ],
+    [
+      "Diffusion Transformers with Representation Autoencoders",
+      "https://rae-dit.github.io/"
+    ],
+    [
+      "IGGT4D · Streaming 4D Instance-Grounded Geometry Transformer",
+      "https://iggt4d.github.io/"
+    ],
+    [
+      "DINO · Emerging Properties in Self-Supervised Vision Transformers",
+      "https://github.com/facebookresearch/dino"
+    ],
+    [
+      "V-JEPA · Joint-Embedding Predictive Architecture for video",
+      "https://github.com/facebookresearch/jepa"
+    ],
+    [
+      "REPA-E · End-to-end tuning of latent diffusion transformers",
+      "https://github.com/End2End-Diffusion/REPA-E"
+    ],
+    [
+      "ReWAM · Rethinking Representations for World-Action Modeling",
+      "https://hustvl.github.io/ReWAM/"
+    ],
+    [
+      "Jakub Pachocki · Perplexity and Intelligence",
+      "https://openai.com/index/perplexity-and-intelligence/"
+    ]
+  ]
+}

@@ -38,7 +38,7 @@
       "title_zh": "3D生成及可交互环境",
       "description": "We develop interactive 3D worlds for robot training and evaluation. Our work combines simulation-ready generation, in-place scene completion, and controllable digital twins for data and trajectory synthesis.",
       "description_zh": "面向机器人训练与评测，构建可交互的3D世界。结合仿真就绪的场景生成、原位补全与可控数字孪生，支持数据和操作轨迹合成。",
-      "projects": ["EmbodiedGen / V2", "3D-Fixer", "ManiSplat"]
+      "projects": ["EmbodiedGen", "EmbodiedGen V2", "3D-Fixer", "ManiSplat"]
     },
     {
       "title": "3D Reconstruction & Understanding",
@@ -195,12 +195,6 @@
       "content_zh": "IGGT4D 被 NeurIPS 2026 接收。"
     },
     {
-      "date": "2026.10",
-      "content": "Gave a technical talk at HKUST titled \"Advancing World Action Models: From Scalable Experience to Robust and Efficient Robot Control\".",
-      "content_zh": "在香港科技大学作技术分享：《Advancing World Action Models: From Scalable Experience to Robust and Efficient Robot Control》。",
-      "link": "/talks/2026-10-20-hkust/"
-    },
-    {
       "date": "2026.09",
       "content": "CogWAM, ReWAM, and Ego4WAM released, advancing semantic cognition, control representations, and egocentric data scaling.",
       "content_zh": "CogWAM、ReWAM 与 Ego4WAM 发布，推进语义认知、控制表征与第一视角数据扩展。"
@@ -262,7 +256,8 @@
       "code_link": "https://github.com/HorizonRobotics/Ego4WAM",
       "project_page": "https://sunzhihao18.github.io/Ego4WAM/",
       "tags": ["World Action Model", "Egocentric Data", "Robot Learning"],
-      "thumbnail": "/projects/ego4wam-data-pyramid.png"
+      "thumbnail": "/projects/ego4wam-data-pyramid.png",
+      "thumbnail_aspect_ratio": "2744 / 1236"
     },
     {
       "title": "ReWAM: Rethinking Representations for World-Action Modeling",
@@ -274,7 +269,8 @@
       "code_link": "https://github.com/hustvl/ReWAM",
       "project_page": "",
       "tags": ["ReWAM", "World Action Model", "Representation Learning", "Code coming soon"],
-      "thumbnail": "/projects/rewam-overview.png"
+      "thumbnail": "/projects/rewam-overview.png",
+      "thumbnail_aspect_ratio": "2048 / 901"
     },
     {
       "title": "CogWAM: Aligning Semantic Cognition with World Action Modeling via Event-Driven Interfaces",
@@ -286,7 +282,8 @@
       "code_link": "https://github.com/HorizonRobotics/CogWAM",
       "project_page": "https://horizonrobotics.github.io/CogWAM/",
       "tags": ["World Action Model", "Semantic Cognition", "Long-Horizon Manipulation"],
-      "thumbnail": "/projects/cogwam-overview.png"
+      "thumbnail": "/projects/cogwam-overview.png",
+      "thumbnail_aspect_ratio": "2000 / 703"
     },
     {
       "title": "InstructMove: A Text-Indispensable Benchmark for Instruction-Following Manipulation",
@@ -341,7 +338,8 @@
         "Streaming",
         "Scene Understanding"
       ],
-      "thumbnail": "/projects/iggt4d-teaser.png"
+      "thumbnail": "/projects/iggt4d-teaser.png",
+      "thumbnail_aspect_ratio": "2642 / 1517"
     },
     {
       "title": "EmbodiedGen V2: An Agentic, Simulation-Ready 3D World Engine for Embodied AI",

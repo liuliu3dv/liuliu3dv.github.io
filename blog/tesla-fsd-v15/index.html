@@ -12,90 +12,148 @@
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/#/">Liu Liu</a>
-<div class="controls"><nav aria-label="Primary navigation"><a href="/#/">Home</a><a href="/#/publications">Publications</a><a href="/#/about">About</a><a class="active" href="/blog/" >Blog</a></nav>
+<div class="controls"><nav aria-label="Primary navigation"><a href="/#/">Home</a><a class="active" href="/blog/" >Blog</a><a href="/#/publications">Publications</a><a href="/#/about">About</a></nav>
 <nav class="languages" aria-label="Language / 语言"><a href="/blog/tesla-fsd-v15/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/blog/zh/tesla-fsd-v15/" lang="zh" hreflang="zh" >中文</a></nav></div></div></header>
 <main><article class="post">
 <div class="mast"><a class="back" href="/blog/">← All posts</a>
 <h1>Tesla FSD V15: Towards a General-Purpose Visual Foundation Model for Physical AI</h1><p class="byline">Liu Liu <span>·</span> <time datetime="2026-11-24">November 24, 2026</time></p><small>Physical AI · Visual representation learning · World models</small></div>
-<div class="reading"><aside><details open><summary>On this page</summary><ol><li><a href="#architecture">What Tesla disclosed about V15</a></li><li><a href="#internet-video">What a car can learn away from the road</a></li><li><a href="#representation">A shared encoder needs the right prediction target</a></li><li><a href="#prediction">Rendering a scene, predicting a state, choosing an action</a></li><li><a href="#embodiments">What can FSD and Optimus share?</a></li><li><a href="#outlook">Two questions I’m taking away</a></li><li><a href="#references">References</a></li></ol></details></aside>
-<div class="prose"><p>Several friends sent me the same clip over the weekend. Tesla’s Reality View turns a drive into something that looks uncannily like GTA. After spending an afternoon reading the release notes and talking them through with my team, I kept coming back to a question the clip itself cannot answer. How much can a car learn about the world before it ever learns to drive?</p>
-
-<p>V12 brought end-to-end learning to the foreground of Tesla’s driving stack. What interests me about V15 is the decision to train a vision encoder on internet video and share it across cars and robots. That gives a concrete engineering form to a longstanding research question about physical AI: which parts of seeing can different machines learn together?</p>
-
-<h2 id="architecture">What Tesla disclosed about V15</h2>
-
-<p>Three details in Tesla’s announcement, release notes and subsequent technical explanation matter for this discussion.<sup>[<a href="#ref-1" aria-label="Tesla · FSD V15 rollout &amp; Reality View">1</a>, <a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>, <a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
+<figure class="hero-figure">
+<a class="hero-shot" href="https://www.youtube.com/watch?v=eNBqkc7V1nU">
+<img src="https://driveteslacanada.ca/wp-content/uploads/2026/11/HXrD2R0aUAAoicw.jpeg" alt="A daytime bridge crossing through the windshield and the Reality View rendering on the center display" onerror="this.parentElement.classList.add('missing')">
+<span>Open the source to see Reality View →</span>
+</a>
+<figcaption>The bridge through the windshield and the generated Reality View on the center display. Still from Tesla’s demonstration. <a href="https://www.youtube.com/watch?v=eNBqkc7V1nU">Watch the demo</a> · <a href="https://driveteslacanada.ca/news/tesla-reality-view/">Image source</a></figcaption>
+</figure>
+<div class="reading"><aside><details open><summary>On this page</summary><ol><li><a href="#architecture">1. What changed in FSD V15</a></li><li><a href="#internet-video">2. Scaling with internet video, from driving experience to general knowledge of the world</a></li><li><a href="#representation">3. UVE, shared visual representations and self-supervised scaling</a></li><li><a href="#prediction">4. Reality View and the relationship between generation, prediction and control</a></li><li><a href="#embodiments">5. From FSD to Optimus, building a shared foundation for Physical AI</a></li><li><a href="#outlook">6. Two questions for Physical AI</a></li><li><a href="#references">References</a></li></ol></details></aside>
+<div class="prose"><p>Over the past two days, Tesla FSD V15 has been all over my feed. Many people were struck by how much Reality View looks like GTA, and several friends asked what I made of the upgrade. After spending half a day looking into it and discussing it with my team, I came away most interested in the shift in visual learning behind the display. Tesla is moving from training end-to-end models on driving-specific data toward using internet-scale video to learn a general visual representation that can serve as a common foundation for autonomous driving and robotics.</p>
+<p>If V12 used end-to-end learning to reshape the architecture of autonomous driving, V15’s deeper significance lies in taking an initial step toward a unified approach to Physical AI that can scale.</p>
+<h2 id="architecture">1. What changed in FSD V15</h2>
+<p>Tesla’s public disclosures point to three technical developments worth paying attention to.</p>
 <ol>
-<li><strong>A shared visual encoder.</strong> Tesla says it trained the upgraded encoder on millions of internet videos to improve generalization and data efficiency, and that FSD, Robotaxi and Optimus share it. Musk calls it the Universal Vision Encoder (UVE).</li>
-<li><strong>A live, generated view.</strong> A separate model reads the visual features and renders the surroundings from a virtual viewpoint. Timing matters here. In our work on embodied systems, we distinguish slower deliberation with a vision-language model (System 2) from the fast perception, prediction and response that an unfolding physical interaction demands (System 1).</li>
-<li><strong>A reported change in driving performance.</strong> Tesla reports a 25-fold improvement in its critical intervention rate. The notes give no absolute rates, comparison baseline, mileage or event-adjudication protocol. The multiplier alone cannot yield a distance between interventions or isolate the contribution of the encoder.<sup>[<a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>]</sup></li>
+<li>Universal Vision Encoder (UVE). Trained on millions of internet videos, the encoder is intended to improve generalization and data efficiency. It is shared across FSD, Robotaxi and Optimus.</li>
+<li>Reality View. A separate generative model uses UVE features to render the vehicle’s surroundings from a virtual viewpoint that can move freely, in real time. That last part matters. Timely perception, generation and decision-making are all central to what I think of as embodied intuition. This is why we have long argued that embodied intelligence needs both a VLM-based System 2 for reasoning and a System 1 for intuition, capable of perceiving, predicting and responding to the physical world in real time.</li>
+<li>End-to-end driving performance. Tesla reports a 25-fold improvement in the critical human intervention rate and has yet to publish a detailed evaluation protocol.</li>
 </ol>
+<p>Based on the technical details Musk shared, V15’s architecture can be summarized as follows.</p>
+<p class="model-path">Camera Observations → Universal Vision Encoder → Driving / Generative Visualization</p>
+<figure class="explainer">
+<div class="diagram flow" lang="en" role="group" aria-label="FSD V15 visual architecture">
+<strong class="figure-title">FSD V15 on-vehicle inference</strong>
+<div class="pipeline">
+  <div class="flow-node"><strong>Vehicle camera observations</strong></div>
+  <span class="flow-arrow" aria-hidden="true">→</span>
+  <div class="flow-node"><strong>Universal Vision Encoder</strong><small>Updates at ~18 Hz</small></div>
+  <span class="flow-arrow" aria-hidden="true">→</span>
+  <div class="flow-node features"><strong>Recent sequence of UVE features</strong><small>Shared by both branches</small></div>
+</div>
+<div class="fork" aria-hidden="true"><span>↓</span><span>↓</span></div>
+<div class="lanes">
+  <div class="lane">
+    <strong class="lane-title">Driving</strong>
+    <div class="stage"><strong>Driving model</strong><small>~3B parameters · reads UVE features</small></div>
+    <span class="step-arrow" aria-hidden="true">↓</span>
+    <div class="stage"><strong>Driving actions</strong></div>
+  </div>
+  <div class="lane">
+    <strong class="lane-title">Reality View</strong>
+    <div class="generator-body">
+      <div class="stage"><strong>Previous generated chunk</strong><small>Add noise</small></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="stage"><strong>Conditional mean-flow model</strong><small>~1B parameters · denoises using recent UVE features</small></div>
+    </div>
+    <span class="step-arrow" aria-hidden="true">↓</span>
+    <div class="stage"><strong>Current video chunk</strong><small>8 frames at 36 fps · rendered at UI resolution</small></div>
+    <div class="loop"><span aria-hidden="true">↺</span><small>This chunk becomes the starting point for the next pass.</small></div>
+  </div>
+</div>
+<small class="runtime"><strong>Reality View scheduling</strong> · ½ of one AI4 TRIP engine per UVE frame, with work spread over four cycles.</small>
+<div class="context-grid">
+  <div><strong>UVE training and reuse</strong><small>Trained on millions of internet videos. Shared across FSD, Robotaxi and Optimus.</small></div>
+  <div><strong>Larger offline world model</strong><small>Shared across Autopilot and Optimus. Used for synthetic data generation and Optimus 3D labeling.</small></div>
+</div>
+</div>
+<figcaption>Figure 1. On-vehicle inference, with training and offline uses below. Based on Tesla’s release notes and public technical descriptions by its team. <sup>[<a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>, <a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>, <a href="#ref-4" aria-label="Julian Ibarz · Shared world model and Optimus 3D labeling">4</a>]</sup></figcaption>
+</figure>
+<p>A driving model with roughly 3 billion parameters makes driving decisions, and a separate generator with roughly 1 billion parameters powers Reality View. The generator uses conditional mean flow to denoise a previous rendering with the help of recent UVE features. The UVE updates at about 18 Hz, and the generator outputs eight-frame clips at 36 fps.</p>
+<p>Musk also says Tesla has had a larger world model since 2025. It is shared across autonomous driving and Optimus and used for synthetic data generation and 3D labeling.</p>
+<p>The system divides the work among a shared visual representation, real-time control and generative visualization on the vehicle, and offline world modeling. The two on-vehicle branches for generation and control share the UVE representation.</p>
+<h2 id="internet-video">2. Scaling with internet video, from driving experience to general knowledge of the world</h2>
+<p>Tesla’s long-standing data advantage has been its enormous fleet and the feedback loop it provides for collecting real-world driving data. However large the fleet grows, its data still covers a particular distribution of scenes, viewpoints and interactions. As autonomous driving moves toward Level 4, gathering examples from the long tail becomes more expensive and yields diminishing returns. A policy can still fail when it encounters an unfamiliar situation. The deeper bottleneck may now lie in how generally the model understands the physical world, even as more driving data becomes available.</p>
+<p>Internet video exposes the model to a much broader range of experience, including diverse objects, scenes, motions, 3D structures and physical interactions.</p>
+<p>Driving is a specific physical task. Much of the knowledge it draws on can be learned outside that task.</p>
+<p>Non-driving video can teach a model about object structure, occlusion, human motion, spatial distances and how scenes change over time. This gives driving models an additional source for learning visual and physical regularities that recur across many settings.</p>
+<p>I see the deeper value of internet video in the breadth of the world it exposes a model to. A broader training distribution can help it generalize to rare driving scenarios.</p>
+<p>Research on world-action models (WAMs) in embodied AI points in a similar direction. DreamZero shows the value of pretrained video models for robot-policy generalization. Dyna-2 and what we observed in Ego4WAM, in simulation and on real robots, further suggest that large-scale video of human interactions can help robots learn and generalize even in the absence of robot action labels.</p>
+<p>In the longer run, Physical AI may draw on several layers of data.</p>
+<ol>
+<li>Internet video provides broad knowledge of appearance, spatial structure and how the world changes over time.</li>
+<li>Human interaction video shows goal-directed behavior and gives models experience with physical interactions.</li>
+<li>Data from the physical system itself teaches its specific dynamics, action control and closed-loop feedback.</li>
+</ol>
+<figure class="explainer">
+<div class="diagram data-diagram" lang="en" role="group" aria-label="What each data source teaches">
+<strong class="figure-title">What three sources of experience can teach</strong>
+<div class="data-panel">
+  <div class="data-card">
+    <strong>Internet video</strong>
+    <small>Broad coverage of viewpoints, geometry, occlusion and motion.</small>
+    <span class="data-example">A cup remains the same object when briefly hidden behind a hand.</span>
+  </div>
+  <div class="data-card">
+    <strong>Egocentric human video</strong>
+    <small>Goal-directed behavior, object interaction and the ordering of actions.</small>
+    <span class="data-example">A person steadies a cup before pouring and adjusts as it fills.</span>
+  </div>
+  <div class="data-card">
+    <strong>Target-machine data</strong>
+    <small>Commands, proprioception and feedback from the target robot’s control loop.</small>
+    <span class="data-example">A robot learns its grip force and wrist motion for pouring with its own hardware.</span>
+  </div>
+</div>
+</div>
+<figcaption>Figure 2. A cup illustrates the complementary learning signals in the author’s data framework.</figcaption>
+</figure>
 
-<p>Musk describes two branches that consume the same recent sequence of visual features.<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
-<p class="model-path">Camera observations → UVE features → driving actions / generated Reality View</p>
-
-<p>A driving model with about three billion parameters produces actions. A separate generator with roughly one billion parameters produces the display. Musk describes the latter as a conditional mean-flow model: it adds noise to the previous rendering and denoises it using recent encoder features. He puts the UVE at about 18 Hz and the output at eight-frame chunks played at 36 frames per second, with the computation spread across four cycles. He also notes a visible lag. Neither figure specifies how frequently the vehicle issues control commands.<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
-<p>There is a larger world model off the vehicle. Musk says Tesla had it in 2025 and uses it to generate synthetic data. Tesla’s Julian Ibarz adds that Autopilot and Optimus share the larger model and that it plays an important role in 3D labeling for Optimus. These statements describe a different use of world modeling from the live display. The on-board connection we can trace is the shared visual input to the driving and rendering branches.<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>, <a href="#ref-4" aria-label="Julian Ibarz · Shared world model and Optimus 3D labeling">4</a>]</sup></p>
-
-<h2 id="internet-video">What a car can learn away from the road</h2>
-
-<p>A fleet is a remarkable instrument for collecting driving experience. It also has a particular point of view. A windshield camera records pedestrians crossing a street much more often than it records what a person does just before stepping out from behind a parked van. As researchers work toward Level 4 driving, another mile on a familiar road may contribute little evidence about a rare interaction.</p>
-
-<p><strong>Driving is a specialized task. Much of the knowledge it draws on is common to other physical tasks.</strong> A camera in a kitchen can record a person reaching past an obstacle. A handheld camera moving through a crowd reveals how depth, occlusion and apparent motion fit together. Internet video changes the distribution of situations a model can observe. Whether the extra coverage improves what a car actually does in rare situations is a question for closed-loop evaluation.</p>
-
-<p>World-action models (WAMs) offer three related pieces of evidence. DreamZero starts from a pretrained video model, predicts video and actions jointly, and evaluates policies on unfamiliar tasks. Dyna-2 asks how prediction metrics change on held-out robot data as training on first-person human video scales. In our Ego4WAM work, we combine egocentric human video with robot data and evaluate policies both in simulation and on hardware. These are different tests. Together they make a case for studying what transfers from human interaction footage even when it carries no robot action labels.<sup>[<a href="#ref-5" aria-label="DreamZero · World Action Models Are Zero-shot Policies">5</a>, <a href="#ref-6" aria-label="Dyna-2 · A 1-Million-Hour Scaling Law for World-Action Models">6</a>, <a href="#ref-7" aria-label="Ego4WAM · What Matters When Scaling Egocentric Human Data for Robot Learning?">7</a>]</sup></p>
-
-<p>I find it helpful to think about three sources of experience:</p>
-
+<p>Partially decoupling the learning of general world knowledge from the learning of specific motor skills is one way to address the data bottleneck in Physical AI.</p>
+<h2 id="representation">3. UVE, shared visual representations and self-supervised scaling</h2>
+<p>The design of the UVE could have implications that reach beyond the introduction of internet video.</p>
+<p>Visual models have traditionally been built around individual tasks. Recognition models learn semantic features. 3D models learn geometry. Generative models learn representations suited to reconstruction. Robot models acquire features useful for control. They all observe the same physical world and have largely developed their own representation spaces.</p>
+<p>With the UVE in V15, Tesla is trying to build a shared representation that can support driving control, robot perception and visual generation.</p>
+<p>This points to a long-standing question in computer vision. Can one sufficiently general visual representation serve as a foundation across physical settings, embodiments and downstream tasks?</p>
+<p>Ideally, such a representation would retain semantics, 3D geometry, temporal dynamics and information about physical interactions. It would also generalize across viewpoints, scenes and embodiments.</p>
+<p>The combination of UVE and Reality View reminds me of the idea behind representation autoencoders (RAEs). Visual features that already support strong understanding can serve as a shared representation for generation and control, extending what we expect from a space defined by pixel reconstruction alone. Reality View still shows visible signs of generation. Even so, it maintains convincing spatial and temporal consistency through substantial movement, large changes in viewpoint and complex moving traffic.</p>
+<p>Tesla has disclosed little about the UVE so far. Based on earlier technical work from Tesla and its AI lead, Ashok Elluswamy, I suspect its training may involve two stages.</p>
+<ol>
+<li>Large-scale supervised multitask pretraining. Geometry, semantic segmentation and optical flow could jointly train a vision encoder to retain spatial, semantic and dynamic information. Tesla’s accumulated high-quality labeled data puts it in a position to train an encoder that could outperform current state-of-the-art visual foundation models in robustness on driving scenes. Given the importance of 3D geometry and unified spatial representations for both driving and robotics, I suspect the UVE may build on a geometry foundation model, then integrate and extend multi-view semantic representations. Our earlier work on IGGT4D offers one reference for how such a design might work.</li>
+<li>Self-supervised learning from internet video. Large volumes of video could broaden the representation’s ability to generalize. The hard question is how to improve the vision encoder without explicit labels. DINO-style self-supervision and JEPA are two possible approaches. I am more inclined toward adapting REPA-E’s end-to-end optimization idea: predict future states in latent space and let the prediction objective shape the visual representation. We explored a related idea in ReWAM, though we have yet to make full use of the 3D geometry priors in pretrained visual representations.</li>
+</ol>
+<p>The idea behind this possible training recipe is to use explicit supervision to establish structured visual understanding, then use self-supervision at internet scale to broaden its reach.</p>
+<p>That raises a more fundamental question for visual intelligence. Can we find a self-supervised objective for vision that keeps scaling the way next-token prediction does for language?</p>
+<p>Much of the progress in language intelligence comes from next-token prediction, which turns vast amounts of ordinary text directly into scalable supervision. OpenAI’s recent essay “Perplexity and Intelligence” echoes a point Ilya Sutskever has made before. To predict data more accurately, a model needs to learn the underlying regularities of the world that produced it. This may be a fundamental reason why complex capabilities can emerge in large language models trained with a simple prediction objective.</p>
+<p>Visual learning is harder. Language already reflects a high degree of human abstraction, while video directly observes the physical world. Pixel prediction can devote capacity to redundant detail. Features that abstract too aggressively can discard the geometry and dynamics needed for physical interaction.</p>
+<p>Scaling visual intelligence therefore requires decisions about both how to predict and the representation space in which prediction takes place. The representation determines what the model predicts and at what level of detail. The prediction objective in turn shapes that representation. That is why I think shared visual representations and video self-supervision need to develop together.</p>
+<p>As general-purpose VLMs continue to scale, there is a question we need to answer. Can video self-supervision teach models things about the world that are hard to learn from vision-language supervision, and can those gains keep translating into better generalization in physical interactions?</p>
+<p>Whatever the UVE’s eventual implementation, two directions deserve sustained attention. One is a general visual representation that works across tasks, scenes and embodiments. The other is making full use of the supervision inherent in large-scale visual data to keep improving that representation.</p>
+<h2 id="prediction">4. Reality View and the relationship between generation, prediction and control</h2>
+<p>Reality View is the most visible change in FSD V15 and a window into what the UVE can represent. Traditional driving visualizations rely on object detection, occupancy networks and predefined 3D assets. Reality View generates the surroundings directly from shared visual features. This suggests that the features used for driving decisions also carry rich information about spatial structure and dynamic scenes.</p>
+<p>Tesla gives generation and control a common visual representation and assigns them separate inference branches, including the roughly 1-billion-parameter diffusion model. This invites a closer look at what video generation contributes to Physical AI. What matters for decision-making is the ability to predict future world states. Both prediction and decision-making can take place directly in representation space, without explicitly generating future frames.</p>
+<p>Over the longer term, I see three roles for video generation in Physical AI. Prediction can help models learn about the world. Generation can expand the training data. Rolling out future states can inform decisions and control.</p>
+<p>Generation is a way to learn, express and reason through knowledge about the world. Its value for physical intelligence ultimately depends on whether that knowledge improves understanding and translates into control that generalizes. I found the talk by Hao Su that I shared earlier particularly insightful on this point.</p>
+<h2 id="embodiments">5. From FSD to Optimus, building a shared foundation for Physical AI</h2>
+<p>Tesla’s decision to share the UVE across FSD, Robotaxi and Optimus may be V15’s most strategically significant change.</p>
+<p>Autonomous driving and robot manipulation have different action spaces and interaction dynamics, yet both take place in the same physical world. A unified visual foundation model could allow these teams to share learned capabilities alongside compute, training infrastructure and engineering experience. That would make it possible to accumulate and transfer world knowledge across settings and bodies.</p>
+<p>World knowledge can be shared across embodiments. Each embodiment still needs real interaction data and control learning of its own. The opportunity is to unify how these systems understand the physical world while keeping execution specific to each body.</p>
+<p>If this approach is validated, Tesla’s long-term advantage could extend from the scale of its driving data to a continual learning system that connects internet visual data, its fleet, robot interactions and world models.</p>
+<h2 id="outlook">6. Two questions for Physical AI</h2>
+<p>If end-to-end learning was the central breakthrough of V12, V15 draws attention to how Physical AI might scale and generalize.</p>
+<p>Two fundamental questions stand out to me.</p>
 <ul>
-<li><strong>Internet video</strong> supplies broad coverage of appearance, space and motion.</li>
-<li><strong>Human interaction video</strong> shows how actions serve goals and how objects respond.</li>
-<li><strong>Data from the target machine</strong> grounds that knowledge in its own dynamics, control signals and feedback.</li>
+<li>Shared visual representations. Can we learn general representations with physical meaning that serve as a foundation for different scenes, tasks and embodiments?</li>
+<li>Scaling visual self-supervision. Can we use the supervision in large amounts of visual data to let visual intelligence scale in a way comparable to language intelligence?</li>
 </ul>
-
-<p>Separating the acquisition of general world knowledge from the acquisition of a particular motor skill gives us a way to scale the first while concentrating scarce interaction data where it matters most.</p>
-
-<h2 id="representation">A shared encoder needs the right prediction target</h2>
-
-<p>Recognition, 3D reconstruction, synthesis and control have traditionally rewarded different visual features. A representation that captures an object’s category might discard its exact position. A gripper approaching the rim of a cup needs both. A useful common encoder would have to preserve semantics, geometry, motion and the cues that tell an agent how an object might respond to contact.</p>
-
-<p>Reality View brings representation autoencoders (RAEs) to mind. An RAE pairs a pretrained representation encoder with a learned decoder, allowing features originally learned for visual understanding to support generation. The resemblance is in what one can read out of the features. In Tesla’s demonstration, many objects remain coherent as the virtual viewpoint moves. A good-looking change of viewpoint tells us little about metric error behind an occluder or the objective used to train UVE.<sup>[<a href="#ref-1" aria-label="Tesla · FSD V15 rollout &amp; Reality View">1</a>, <a href="#ref-8" aria-label="Diffusion Transformers with Representation Autoencoders">8</a>]</sup></p>
-
-<p><strong>Here is my research hypothesis.</strong> Tesla’s release does not specify UVE’s objectives or their order. If I were building such an encoder, I would test two stages:</p>
-
-<ol>
-<li><strong>Give the features spatial structure.</strong> Geometry, segmentation and optical flow provide complementary supervision. I would start with a geometry backbone and bring in multi-view semantics. Our IGGT4D work illustrates one design choice: update camera motion, scene geometry and object identity together as new frames arrive.<sup>[<a href="#ref-9" aria-label="IGGT4D · Streaming 4D Instance-Grounded Geometry Transformer">9</a>]</sup></li>
-<li><strong>Use unlabeled video to expand coverage.</strong> DINO-style self-distillation and JEPA-style feature prediction offer plausible objectives. I am particularly interested in learning what to predict while training the predictor. REPA-E explores joint tuning in image diffusion. I would take that idea into video and let a future-state prediction objective shape the latent space. In our ReWAM work, action gradients shape a compact world state and the model learns transitions between states. An open question is how to give such a state a stronger 3D prior.<sup>[<a href="#ref-10" aria-label="DINO · Emerging Properties in Self-Supervised Vision Transformers">10</a>, <a href="#ref-11" aria-label="V-JEPA · Joint-Embedding Predictive Architecture for video">11</a>, <a href="#ref-12" aria-label="REPA-E · End-to-end tuning of latent diffusion transformers">12</a>, <a href="#ref-13" aria-label="ReWAM · Rethinking Representations for World-Action Modeling">13</a>]</sup></li>
-</ol>
-
-<p>Language models have a comparatively convenient target. Next-token prediction turns ordinary text into supervision. In <em>Perplexity and Intelligence</em>, Jakub Pachocki considers the relationship between improved compression during pretraining and downstream capability, while acknowledging the distance between perplexity and any particular task. For video, we also have to decide which aspects of an observation are worth predicting.<sup>[<a href="#ref-14" aria-label="Jakub Pachocki · Perplexity and Intelligence">14</a>]</sup></p>
-
-<p>Consider a cup slipping towards the edge of a table. A pixel loss can devote considerable capacity to the moving reflection on the glaze. A representation that abstracts too aggressively may discard the few millimeters of displacement that matter for catching it. <strong>The representation determines which changes the predictor can see. The prediction objective, in turn, shapes the representation.</strong></p>
-
-<p>This is the question I would put to large-scale video self-supervision as vision-language models continue to improve. Can video supply physical knowledge that image-text supervision is unlikely to teach, and do those gains keep transferring to interaction as the amount of video grows?</p>
-
-<h2 id="prediction">Rendering a scene, predicting a state, choosing an action</h2>
-
-<p>Reality View gives us a window into what can be reconstructed from the features used for driving. The independent rendering branch is an important detail. Tracking a partly occluded car on a display is one readout. Deciding when to slow down requires an estimate of where that car may emerge and how soon it could cross one’s path.<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
-<p>My view is that a policy can reason about those possible futures in a representation that preserves the relevant motion and uncertainty, without paying the cost of rendering every frame. Tesla has disclosed too little about its driving branch to tell whether it makes predictions this way.</p>
-
-<p>I see three roles for video generation in physical AI: learning from prediction, creating training experience, and exploring possible outcomes to inform control. Each needs a different test. For the last of them, the question is whether a machine facing an unfamiliar situation chooses a better action.</p>
-
-<h2 id="embodiments">What can FSD and Optimus share?</h2>
-
-<p>Sharing an encoder across FSD, Robotaxi and Optimus may be V15’s most consequential design choice. A car and a manipulator can both benefit from recognizing that an object continues moving behind an occluder. Braking before it reappears and reaching to catch it require very different dynamics, actuators and feedback.</p>
-
-<p>A common encoder gives different products a chance to share learned capabilities as well as infrastructure. Each machine still needs interaction data matched to its body and control loop. If transfer holds up in both directions, fleet observations, robot experience, internet video and world models could contribute to a common learning system. That is a longer-term possibility to test.</p>
-
-<h2 id="outlook">Two questions I’m taking away</h2>
-
-<p>Can a visual representation retain enough physical detail to serve different scenes, tasks and bodies? Can self-supervision keep improving that representation as video data grows, with gains we can measure in real interaction?</p>
-
-<p>Those questions give 3D vision, vision-language models, video generation and action learning a common test. A model may synthesize a convincing scene or score well at a familiar task. I want to know which part of what it learned another machine can use in a situation neither has seen. That is the shift I see in V15: from scaling experience of a particular task toward scaling experience of the physical world.</p>
+<p>The value of 3D vision, VLMs, world models, video generation and action learning ultimately depends on whether they help models acquire more general world knowledge and use it to generalize in real physical environments.</p>
+<p>From this perspective, V15’s most important implication is the direction it points to, beyond the particulars of its architecture.</p>
+<p>Physical AI is moving from learning specific tasks at scale toward learning about the physical world at scale.</p>
 <h2 id="references">References</h2><ol class="refs"><li id="ref-1"><a href="https://x.com/Tesla/status/2124222447855743019">Tesla · FSD V15 rollout &amp; Reality View</a> · <a href="https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/">Report quoting the post</a></li>
 <li id="ref-2"><a href="https://x.com/TeslaSI/status/2124223658680061958">Tesla Super Intelligence · FSD V15 release notes</a> · <a href="https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/">Report quoting the post</a></li>
 <li id="ref-3"><a href="https://x.com/elonmusk/status/2124458557525397780">Elon Musk · Reality View architecture and timing</a> · <a href="https://www.notateslaapp.com/news/5068/how-teslas-fsd-v15-reality-view-actually-works-video">Report quoting the post</a></li>

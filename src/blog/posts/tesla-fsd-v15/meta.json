@@ -10,7 +10,7 @@
     ]
   },
   "zh": {
-    "title": "Tesla FSD V15 深度解读：迈向通用物理视觉基础模型",
+    "title": "Tesla FSD V15 解读：迈向通用物理视觉基础模型",
     "summary": "驾驶所需要的世界知识，有多少可以从驾驶之外学到？从 Tesla 的共享视觉编码器出发，讨论互联网视频预训练、机器人学习，以及生成场景与做出动作之间的距离。",
     "tags": [
       "Physical AI",
@@ -79,5 +79,24 @@
       "Jakub Pachocki · Perplexity and Intelligence",
       "https://openai.com/index/perplexity-and-intelligence/"
     ]
-  ]
+  ],
+  "cover": {
+    "image": "https://driveteslacanada.ca/wp-content/uploads/2026/11/HXrD2R0aUAAoicw.jpeg",
+    "video": "https://www.youtube.com/watch?v=eNBqkc7V1nU",
+    "source": "https://driveteslacanada.ca/news/tesla-reality-view/",
+    "zh": {
+      "alt": "白天行驶在桥上，挡风玻璃外是实际道路，中控屏显示 Reality View 生成的俯视画面",
+      "fallback": "打开来源页面观看 Reality View 演示 →",
+      "caption": "车窗外的桥面和中控屏上的 Reality View 俯视画面。画面来自 Tesla 演示。",
+      "videoLabel": "观看演示",
+      "sourceLabel": "图片出处"
+    },
+    "en": {
+      "alt": "A daytime bridge crossing through the windshield and the Reality View rendering on the center display",
+      "fallback": "Open the source to see Reality View →",
+      "caption": "The bridge through the windshield and the generated Reality View on the center display. Still from Tesla’s demonstration.",
+      "videoLabel": "Watch the demo",
+      "sourceLabel": "Image source"
+    }
+  }
 }

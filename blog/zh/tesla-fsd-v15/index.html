@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tesla FSD V15 深度解读：迈向通用物理视觉基础模型 | 刘浏</title>
+<title>Tesla FSD V15 解读：迈向通用物理视觉基础模型 | 刘浏</title>
 <meta name="author" content="刘浏"><meta name="description" content="驾驶所需要的世界知识，有多少可以从驾驶之外学到？从 Tesla 的共享视觉编码器出发，讨论互联网视频预训练、机器人学习，以及生成场景与做出动作之间的距离。">
 <link rel="canonical" href="https://liuliu3dv.github.io/blog/zh/tesla-fsd-v15/">
 <link rel="alternate" hreflang="en" href="https://liuliu3dv.github.io/blog/tesla-fsd-v15/">
@@ -12,145 +12,148 @@
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/#/">刘浏</a>
-<div class="controls"><nav aria-label="主导航"><a href="/#/">首页</a><a href="/#/publications">发表物</a><a href="/#/about">个人介绍</a><a class="active" href="/blog/zh/" >博客</a></nav>
+<div class="controls"><nav aria-label="主导航"><a href="/#/">首页</a><a class="active" href="/blog/zh/" >博客</a><a href="/#/publications">发表物</a><a href="/#/about">个人介绍</a></nav>
 <nav class="languages" aria-label="Language / 语言"><a href="/blog/tesla-fsd-v15/" lang="en" hreflang="en" >EN</a><a href="/blog/zh/tesla-fsd-v15/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></div></div></header>
 <main><article class="post">
 <div class="mast"><a class="back" href="/blog/zh/">← 全部文章</a>
-<h1>Tesla FSD V15 深度解读：迈向通用物理视觉基础模型</h1><p class="byline">刘浏 <span>·</span> <time datetime="2026-11-24">2026年11月24日</time></p><small>Physical AI · 视觉表征学习 · 世界模型</small></div>
-<div class="reading"><aside><details open><summary>本文目录</summary><ol><li><a href="#architecture">一、FSD V15 核心技术变化</a></li><li><a href="#internet-video">二、互联网视频 Scaling：从驾驶经验到通用世界经验</a></li><li><a href="#representation">三、UVE：统一视觉表征与视觉自监督 Scaling</a></li><li><a href="#prediction">四、Reality View：生成、预测与控制的关系</a></li><li><a href="#embodiments">五、从 FSD 到 Optimus：构建共同的 Physical AI 基座</a></li><li><a href="#outlook">六、总结与思考</a></li><li><a href="#references">参考资料</a></li></ol></details></aside>
-<div class="prose"><p>过去两天，Tesla FSD V15 刷屏。大家惊叹于 Reality View 里如 GTA 游戏般逼真的街景，也有朋友问我如何看待这次升级。周末花了半天时间调研，和团队同学讨论之后，我最想弄清楚的是屏幕背后的一个问题：一辆车在学会驾驶之前，可以先从多少与驾驶无关的视频里认识世界？</p>
-
-<p>如果说 FSD V12 通过端到端学习重构了驾驶系统，那么在我看来，V15 又向前走了一步：用互联网视频学习通用视觉表征，并尝试把它作为自动驾驶与机器人共同的能力基座。这是我理解此次升级的出发点。</p>
-
+<h1>Tesla FSD V15 解读：迈向通用物理视觉基础模型</h1><p class="byline">刘浏 <span>·</span> <time datetime="2026-11-24">2026年11月24日</time></p><small>Physical AI · 视觉表征学习 · 世界模型</small></div>
+<figure class="hero-figure">
+<a class="hero-shot" href="https://www.youtube.com/watch?v=eNBqkc7V1nU">
+<img src="https://driveteslacanada.ca/wp-content/uploads/2026/11/HXrD2R0aUAAoicw.jpeg" alt="白天行驶在桥上，挡风玻璃外是实际道路，中控屏显示 Reality View 生成的俯视画面" onerror="this.parentElement.classList.add('missing')">
+<span>打开来源页面观看 Reality View 演示 →</span>
+</a>
+<figcaption>车窗外的桥面和中控屏上的 Reality View 俯视画面。画面来自 Tesla 演示。 <a href="https://www.youtube.com/watch?v=eNBqkc7V1nU">观看演示</a> · <a href="https://driveteslacanada.ca/news/tesla-reality-view/">图片出处</a></figcaption>
+</figure>
+<div class="reading"><aside><details open><summary>本文目录</summary><ol><li><a href="#architecture">一、FSD V15 核心技术变化</a></li><li><a href="#internet-video">二、互联网视频 Scaling：从驾驶经验到通用世界经验</a></li><li><a href="#representation">三、UVE：统一视觉表征与视觉自监督 Scaling</a></li><li><a href="#prediction">四、关于Reality View：生成、预测与控制的关系</a></li><li><a href="#embodiments">五、从 FSD 到 Optimus：构建共同的 Physical AI 基座</a></li><li><a href="#outlook">六、总结与思考</a></li><li><a href="#references">参考资料</a></li></ol></details></aside>
+<div class="prose"><p>过去两天，Tesla FSD V15 刷屏，大家纷纷惊叹于其如 GTA 游戏般逼真的 Reality View，也有不少朋友问我如何看待这次升级。花了半天时间调研，并和团队同学进行讨论和思考，我认为 V15 最值得关注的并非惊艳的视觉效果，而是其背后视觉学习范式的转变：从依赖专用驾驶数据训练端到端模型，走向利用互联网规模的视频学习通用视觉表征，并将其作为自动驾驶与机器人共同的能力基座。</p>
+<p>如果说 FSD V12 通过端到端学习重构了自动驾驶的技术架构，那么 V15 更深层的意义，则在于探索并初步落地 Physical AI 统一化、规模化的技术路径。</p>
 <h2 id="architecture">一、FSD V15 核心技术变化</h2>
-
-<p>Tesla 的发布说明和随后公开的技术解释，给出了三个值得关注的变化。<sup>[<a href="#ref-1" aria-label="Tesla · FSD V15 rollout &amp; Reality View">1</a>, <a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>, <a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
+<p>根据 Tesla 公开的信息，V15 主要包含三个值得关注的技术进展：</p>
 <ol>
-
 <li>Universal Vision Encoder（UVE）：利用数百万条互联网视频进行训练，旨在提升模型的泛化性和数据效率，并在 FSD、Robotaxi 和 Optimus 之间共享。</li>
-
-<li>Reality View：独立的生成模型利用 UVE 特征，从虚拟视角实时绘制车辆周围的场景。对我来说，实时性尤其值得关注。具身系统既需要基于视觉语言模型（VLM）的慢速推理，也需要一条能够及时感知、预测和响应物理变化的快速通路。这是我们讨论 System 2 推理与 System 1 直觉时所指的分工。</li>
-
-<li>驾驶性能：Tesla 在发布说明中称，关键人工干预率改善了 25 倍。说明中没有给出绝对干预率、对照基线、测试里程和事件判定协议，因此无法据此推算每次干预之间的里程，也无法单独估计 UVE 对改善的贡献。<sup>[<a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>]</sup></li>
-
+<li>Reality View：基于 UVE 的视觉特征，通过独立的生成模型实时生成车辆周围的自由视角场景。这里尤其值得关注的是实时性：无论是感知、生成还是决策，实时性都是具身直觉系统的核心特征。这也是我们始终认为，具身智能除了基于 VLM 的 System 2 推理系统，还需要一个能够实时感知、预测和响应物理世界的 System 1 直觉系统的根本原因。</li>
+<li>端到端驾驶性能升级：Tesla 宣称关键人工干预率改善 25 倍（Improved generalization and data efficiency, improving the critical intervention rate by 25x），但尚未公开详细的评测方式。</li>
 </ol>
-
-<p>根据 Musk 对车端系统的说明，两条推理分支可以概括如下。<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
-<p class="model-path">摄像头观测 → UVE 视觉特征 → 驾驶动作分支 / Reality View 生成分支</p>
-
-<p>约 30 亿参数的驾驶模型使用 UVE 特征产生动作，另一个约 10 亿参数的生成模型负责 Reality View。Musk 将后者描述为条件均值流（conditional mean flow）模型：它给上一段生成结果加噪，再结合近期 UVE 特征去噪。UVE 以约 18 Hz 更新，显示端每段生成 8 帧，按 36 FPS 播放；计算分摊在四个周期内，目前仍有显示延迟。18 Hz 与 36 FPS 描述的是特征和画面，两者都不能直接当作车辆的控制频率。<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
-<p>车端之外还有一个更大的世界模型。Musk 称 Tesla 在 2025 年已用它生成合成数据。Tesla 的 Julian Ibarz 补充说，Autopilot 和 Optimus 共享这个大模型，它对 Optimus 的三维标注很重要。<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>, <a href="#ref-4" aria-label="Julian Ibarz · Shared world model and Optimus 3D labeling">4</a>]</sup></p>
-
-<p>这一技术体系体现出清晰的分工：统一视觉表征、车端实时控制与生成式可视化，以及离线世界建模。其中，车端生成与控制共享 UVE 视觉表征。</p>
-
+<p>根据 Musk 披露的技术细节，V15 的模型架构可以概括为：</p>
+<p class="model-path">Camera Observations → Universal Vision Encoder → Driving / Generative Visualization</p>
+<figure class="explainer">
+<div class="diagram flow" lang="en" role="group" aria-label="FSD V15 visual architecture">
+<strong class="figure-title">FSD V15 on-vehicle inference</strong>
+<div class="pipeline">
+  <div class="flow-node"><strong>Vehicle camera observations</strong></div>
+  <span class="flow-arrow" aria-hidden="true">→</span>
+  <div class="flow-node"><strong>Universal Vision Encoder</strong><small>Updates at ~18 Hz</small></div>
+  <span class="flow-arrow" aria-hidden="true">→</span>
+  <div class="flow-node features"><strong>Recent sequence of UVE features</strong><small>Shared by both branches</small></div>
+</div>
+<div class="fork" aria-hidden="true"><span>↓</span><span>↓</span></div>
+<div class="lanes">
+  <div class="lane">
+    <strong class="lane-title">Driving</strong>
+    <div class="stage"><strong>Driving model</strong><small>~3B parameters · reads UVE features</small></div>
+    <span class="step-arrow" aria-hidden="true">↓</span>
+    <div class="stage"><strong>Driving actions</strong></div>
+  </div>
+  <div class="lane">
+    <strong class="lane-title">Reality View</strong>
+    <div class="generator-body">
+      <div class="stage"><strong>Previous generated chunk</strong><small>Add noise</small></div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="stage"><strong>Conditional mean-flow model</strong><small>~1B parameters · denoises using recent UVE features</small></div>
+    </div>
+    <span class="step-arrow" aria-hidden="true">↓</span>
+    <div class="stage"><strong>Current video chunk</strong><small>8 frames at 36 fps · rendered at UI resolution</small></div>
+    <div class="loop"><span aria-hidden="true">↺</span><small>This chunk becomes the starting point for the next pass.</small></div>
+  </div>
+</div>
+<small class="runtime"><strong>Reality View scheduling</strong> · ½ of one AI4 TRIP engine per UVE frame, with work spread over four cycles.</small>
+<div class="context-grid">
+  <div><strong>UVE training and reuse</strong><small>Trained on millions of internet videos. Shared across FSD, Robotaxi and Optimus.</small></div>
+  <div><strong>Larger offline world model</strong><small>Shared across Autopilot and Optimus. Used for synthetic data generation and Optimus 3D labeling.</small></div>
+</div>
+</div>
+<figcaption>图 1　依据 Tesla 发布说明和团队成员的公开描述绘制。上方为车端推理，下方为训练数据及离线用途。 <sup>[<a href="#ref-2" aria-label="Tesla Super Intelligence · FSD V15 release notes">2</a>, <a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>, <a href="#ref-4" aria-label="Julian Ibarz · Shared world model and Optimus 3D labeling">4</a>]</sup></figcaption>
+</figure>
+<p>其中，约 3B 参数的驾驶模型负责动作决策，独立的约 1B 参数生成模型负责 Reality View。后者采用 Conditional Mean Flow，结合历史生成结果与最新 UVE 特征进行去噪生成。UVE 以约 18Hz 更新，生成模型每次输出 8 帧、36FPS 的视频片段。</p>
+<p>此外，据 Musk介绍，Tesla 自 2025 年以来已拥有规模更大的世界模型，由自动驾驶与 Optimus 共享，用于合成数据生成及三维标注。</p>
+<p>这一技术体系体现出清晰的分工：统一视觉表征、车端实时控制与生成式可视化，以及离线世界建模。其中，可以确定的是车端生成与控制共享 UVE 视觉表征。</p>
 <h2 id="internet-video">二、互联网视频 Scaling：从驾驶经验到通用世界经验</h2>
-
-<p>过去，Tesla 最重要的数据壁垒之一是庞大的车队及其真实驾驶数据闭环。然而，无论车队规模如何增长，驾驶数据始终受限于特定的场景分布、观察视角和交互方式。在面向 L4 的研发中，继续采集常见路况，未必能高效补足罕见交互。其深层瓶颈可能不仅在于驾驶数据的规模，更在于模型对物理世界的通用理解能力。</p>
-
+<p>过去，Tesla 最重要的数据壁垒是庞大的车队及其真实驾驶数据闭环。然而，无论车队规模如何增长，驾驶数据始终受限于特定的场景分布、观察视角和交互方式。随着自动驾驶迈向 L4，长尾数据的补充成本不断攀升，边际收益递减，却仍难以避免未知场景下的策略失效。其深层瓶颈可能已不再是驾驶数据的规模，而是模型对物理世界的通用理解能力。</p>
 <p>互联网视频则提供了一个更加广泛的经验空间，包含丰富的物体、场景、运动、三维结构和物理交互过程。</p>
-
-<p><strong>驾驶是一项特定的物理任务，但驾驶所需要的世界知识并不完全属于驾驶。</strong></p>
-
-<p>对物体结构、遮挡关系、人体运动、空间距离和动态变化的理解，同样可以从非驾驶视频中获得。驾驶模型不必仅依赖驾驶数据来学习这些普遍存在的视觉与物理知识。</p>
-
-<p>因此，我认为引入互联网视频最值得验证的收益，是扩大模型接触到的世界分布。这能否改善罕见路况下的驾驶行为，仍需在闭环里检验。</p>
-
-<p>具身智能领域的世界动作模型（WAM）研究提供了三个观察角度。DreamZero 把预训练视频模型用于联合预测画面与动作，测试策略能否应对新任务。Dyna-2 检查随着第一人称人类视频增加，预测指标能否迁移到训练时未见过的机器人数据。我们在 Ego4WAM 中把人类视频与机器人数据结合，并在仿真与真机上评估策略。三项工作的任务和指标各有侧重，共同支持一个值得继续研究的方向：即使视频没有机器人动作标注，其中的交互经验也有机会迁移到机器人。<sup>[<a href="#ref-5" aria-label="DreamZero · World Action Models Are Zero-shot Policies">5</a>, <a href="#ref-6" aria-label="Dyna-2 · A 1-Million-Hour Scaling Law for World-Action Models">6</a>, <a href="#ref-7" aria-label="Ego4WAM · What Matters When Scaling Egocentric Human Data for Robot Learning?">7</a>]</sup></p>
-
+<p>这背后的核心逻辑是：驾驶是一项特定的物理任务，但驾驶所需要的世界知识并不完全属于驾驶。</p>
+<p>对物体结构、遮挡关系、人体运动、空间距离和动态变化的理解，同样可以从非驾驶视频中获得。没有必要让驾驶模型仅通过驾驶数据，重新学习这些普遍存在的视觉与物理知识。</p>
+<p>因此，Tesla 引入互联网视频的深层价值，不仅是增加训练数据量，更是扩大模型能够接触的世界分布，从而改善长尾场景下的泛化能力。</p>
+<p>具身智能领域的 WAM 研究也展现出类似趋势。DreamZero 展示了预训练视频模型对机器人策略泛化的价值，Dyna-2 以及我们在 Ego4WAM 和仿真、真机实验中的观察进一步表明，即使缺乏机器人动作标注，大规模人类交互视频依然能够有效促进机器人策略学习与泛化。</p>
 <p>从更长远的角度看，Physical AI 可能逐步形成一个多层次的数据体系：</p>
-
 <ol>
-
 <li>互联网视频：学习广泛的视觉、空间与动态世界知识。</li>
-
 <li>人类交互视频：学习目标导向的行为与物理交互经验。</li>
-
 <li>真实本体数据：学习特定本体的动力学、动作控制与闭环反馈。</li>
-
 </ol>
+<figure class="explainer">
+<div class="diagram data-diagram" lang="en" role="group" aria-label="What each data source teaches">
+<strong class="figure-title">What three sources of experience can teach</strong>
+<div class="data-panel">
+  <div class="data-card">
+    <strong>Internet video</strong>
+    <small>Broad coverage of viewpoints, geometry, occlusion and motion.</small>
+    <span class="data-example">A cup remains the same object when briefly hidden behind a hand.</span>
+  </div>
+  <div class="data-card">
+    <strong>Egocentric human video</strong>
+    <small>Goal-directed behavior, object interaction and the ordering of actions.</small>
+    <span class="data-example">A person steadies a cup before pouring and adjusts as it fills.</span>
+  </div>
+  <div class="data-card">
+    <strong>Target-machine data</strong>
+    <small>Commands, proprioception and feedback from the target robot’s control loop.</small>
+    <span class="data-example">A robot learns its grip force and wrist motion for pouring with its own hardware.</span>
+  </div>
+</div>
+</div>
+<figcaption>图 2　以同一个杯子为例，说明三类数据提供的互补学习信号。图中是作者的分析框架。</figcaption>
+</figure>
 
 <p>将通用世界知识的学习与特定动作能力的学习适度解耦，是突破 Physical AI 数据规模瓶颈的重要路径。</p>
-
 <h2 id="representation">三、UVE：统一视觉表征与视觉自监督 Scaling</h2>
-
 <p>相比互联网视频的引入，UVE 本身可能具有更深远的技术意义。</p>
-
 <p>过去的视觉模型通常围绕具体任务构建：识别模型学习语义特征，三维模型学习几何特征，生成模型学习重建表征，机器人模型学习控制相关特征。这些模型观察的是同一个物理世界，却形成了彼此独立的表征空间。</p>
-
-<p>Tesla 则尝试通过 UVE 建立共享视觉表征，同时支持驾驶控制、机器人感知和视觉生成。</p>
-
+<p>Tesla V15 则尝试通过 UVE 建立共享视觉表征，同时支持驾驶控制、机器人感知和视觉生成。</p>
 <p>这指向了 CV 领域一个长期研究的核心问题：能否找到一种足够通用的视觉表征，作为不同物理场景、不同智能本体和不同下游任务的共同基座？</p>
-
-<p>理想的视觉表征需要同时保留语义、三维几何、时间动态与物理交互信息，并具备跨视角、跨场景和跨本体的泛化能力。</p>
-
-<p>从表征设计看，UVE 与 Reality View 的组合让我想到表征自编码器（RAE）：RAE 将预训练视觉编码器与学习得到的解码器配对，使已有视觉特征也能服务于生成。这里可比的是特征的复用方式。Tesla 的演示中，虚拟视角移动时，许多物体仍能保持连贯；仅凭这段画面，还无法量化遮挡区域的几何误差，更无法判断 UVE 使用了哪种训练目标。<sup>[<a href="#ref-1" aria-label="Tesla · FSD V15 rollout &amp; Reality View">1</a>, <a href="#ref-8" aria-label="Diffusion Transformers with Representation Autoencoders">8</a>]</sup></p>
-
-<p><strong>以下是我的研究假设。</strong> Tesla 在 V15 发布说明中没有披露 UVE 的训练目标或阶段顺序。如果要构建这样的编码器，我会优先试验以下两步。</p>
-
+<p>理想的视觉表征，需要同时保留语义、三维几何、时间动态与物理交互信息，并具备跨视角、跨场景和跨本体的泛化能力。</p>
+<p>从表征设计来看，UVE 与 Reality View 的组合，和 RAE 具有相似的思想：以具有较强理解能力的视觉特征作为共享表征，支持生成与控制，而非仅以像素重建定义表征空间。尽管仍存在 AI 生成痕迹，Reality View 在大范围空间移动、大幅度视角变换及复杂动态车流中，依然展现出良好的时空一致性。</p>
+<p>截至目前，Tesla 对 UVE 的公开信息仍然有限。但结合 Tesla 和 Ashok Elluswamy（Tesla AI 负责人）过往的技术路线，我推测UVE 的训练可能包含两个阶段：</p>
 <ol>
-
-<li>大规模多任务监督预训练。通过几何、语义分割和光流等监督，让编码器在同一个表征里保留空间、语义和运动信息。我倾向于从几何基础模型出发，再融合多视角语义。我们此前的 IGGT4D 提供了一个具体参照：它在视频流中联合维护相机运动、几何和物体身份。这是可借鉴的架构思路。<sup>[<a href="#ref-9" aria-label="IGGT4D · Streaming 4D Instance-Grounded Geometry Transformer">9</a>]</sup></li>
-
-<li>互联网视频自监督学习。如何在缺乏显式标注时继续优化编码器？DINO 式自蒸馏、JEPA 式特征预测都是候选。我更想试验的是，借鉴 REPA-E 联合调整表征与生成模型的思路，在潜空间预测未来状态，让预测目标反过来塑造视觉表征。REPA-E 本身研究的是图像扩散。我们的 ReWAM 则用动作损失调整紧凑的世界状态，并学习状态转移。如何在其中更充分地利用三维几何先验，仍是开放问题。<sup>[<a href="#ref-10" aria-label="DINO · Emerging Properties in Self-Supervised Vision Transformers">10</a>, <a href="#ref-11" aria-label="V-JEPA · Joint-Embedding Predictive Architecture for video">11</a>, <a href="#ref-12" aria-label="REPA-E · End-to-end tuning of latent diffusion transformers">12</a>, <a href="#ref-13" aria-label="ReWAM · Rethinking Representations for World-Action Modeling">13</a>]</sup></li>
-
+<li>大规模多任务监督预训练：通过几何、语义分割、光流等多维监督，构建兼具空间、语义与动态理解能力的 Vision Encoder。凭借长期积累的海量高质量标注数据，Tesla 具备训练出在驾驶场景下鲁棒性超越现有 SOTA 视觉基础模型的条件。考虑到三维几何与统一空间表征对自动驾驶和机器人的重要性，我倾向于认为，UVE 可能采用以几何基础模型为底座、进一步融合与拓展多视角语义表征的架构，具体实现思路可参考我们此前的工作 IGGT4D。</li>
+<li>互联网视频自监督学习：利用海量互联网视频拓展视觉表征的泛化能力。核心问题是，如何在缺乏显式标注的情况下有效优化 Vision Encoder？可能的技术路径包括 DINO-style Self-supervision、JEPA 等，但我更倾向于借鉴 REPA-E 的端到端优化思想，在 Latent Space 中进行未来状态预测，并通过预测目标反向塑造视觉表征。我们在 ReWAM 中也探索过类似思路，但尚未充分利用预训练视觉表征中的三维几何先验。</li>
 </ol>
-
 <p>这一潜在训练范式的核心逻辑是：通过显式监督建立结构化的视觉理解能力，再通过互联网规模的自监督学习拓展其泛化边界。</p>
-
 <p>这也引出了视觉智能领域一个更基础的问题：能否找到类似语言 NTP 的、可持续 Scaling 的视觉自监督学习范式？</p>
-
-<p>语言中的下一词元预测（Next-Token Prediction）把大量自然文本直接变成训练信号。Jakub Pachocki 在《Perplexity and Intelligence》中讨论了语言预训练的压缩能力与下游能力之间的联系，也指出困惑度与具体任务之间仍有距离。这个类比让我关心一个问题：怎样的预测任务，会迫使视觉模型学到生成这些观测的世界规律？<sup>[<a href="#ref-14" aria-label="Jakub Pachocki · Perplexity and Intelligence">14</a>]</sup></p>
-
+<p>语言智能的突破，很大程度上得益于 Next-Token Prediction 将海量自然语言直接转化为可规模化的自监督信号。OpenAI 近期发布的 Perplexity and Intelligence 也呼应了 Ilya Sutskever 过去的观点：为了更准确地预测数据，模型需要学习产生这些数据的底层世界规律。这可能正是 LLM 通过简单的预测目标涌现出复杂智能的根本原因。</p>
 <p>但视觉学习更加复杂。语言本身已经是人类对世界的高度抽象，而视频是对物理世界的直接观测。像素预测容易陷入大量冗余细节，过度抽象的特征又可能丢失物理交互所需的几何与动态信息。</p>
-
-<p><strong>表征空间决定预测的内容与粒度，预测目标则反过来塑造表征空间。</strong> 因此，视觉智能的 Scaling 既要回答如何预测，也要回答在什么表征空间中预测。</p>
-
-<p>尤其是在通用 VLM 持续 Scaling 的背景下，我们更需要回答：视频自监督能否学习到视觉语言监督难以获得的世界知识，并随着数据规模增长，持续转化为物理交互中的泛化能力？</p>
-
+<p>因此，视觉智能的 Scaling 不仅需要解决如何预测的问题，还需要解决在什么表征空间中预测的问题。表征空间决定预测的内容与粒度，预测目标则反过来塑造表征空间。这也是我认为统一视觉表征与视频自监督需要协同发展的原因。</p>
+<p>尤其是在通用 VLM 持续 Scaling 的背景下，我们更需要回答：视频自监督能否学习到视觉语言监督难以获得的世界知识，并持续转化为物理交互中的泛化能力？</p>
 <p>无论 UVE 最终采用何种技术实现，其背后都指向了两个值得长期关注的方向：建立跨任务、跨场景、跨本体的通用视觉表征，以及充分利用海量视觉数据自身蕴含的监督信号，让这一表征持续进化。</p>
-
-<h2 id="prediction">四、Reality View：生成、预测与控制的关系</h2>
-
-<p>Reality View 是 FSD V15 最直观的产品变化。不同于传统自动驾驶依赖目标检测、占据网络和预定义三维资产的可视化方式，Reality View 直接基于共享视觉特征生成周围环境，表明服务于驾驶决策的视觉表征同样能够支持空间结构与动态场景的重建。</p>
-
-<p>Tesla 让生成与控制共享视觉特征，再由独立的推理分支读取它们。这一区分很重要：在画面上追踪一辆正在被遮挡的车，是对表征的一种读出；决定何时减速，则要求系统判断那辆车接下来可能出现在哪里。我的研究判断是，策略可以在表征空间中预测与动作相关的未来状态，省去逐帧渲染的开销。Tesla 已公开的信息尚不足以判断其驾驶分支是否采用了这种机制。<sup>[<a href="#ref-3" aria-label="Elon Musk · Reality View architecture and timing">3</a>]</sup></p>
-
+<h2 id="prediction">四、关于Reality View：生成、预测与控制的关系</h2>
+<p>Reality View 是 FSD V15 最直观的产品变化，也是观察 UVE 表征能力的窗口。不同于传统自动驾驶依赖目标检测、占据网络和预定义三维资产的可视化方式，Reality View 直接基于共享视觉特征生成周围环境，表明服务于驾驶决策的视觉表征，同样包含了丰富的空间结构与动态场景信息。</p>
+<p>值得关注的是，Tesla 将生成与控制建立在共同的视觉表征之上，但采用独立的推理分支（separate ~1B diffusion model）。这也启发我们重新思考视频生成的价值：对于 Physical AI，关键是对未来世界状态的预测，而非未来像素的生成。 预测与决策可以直接在表征空间中完成，无需显式生成视频。</p>
 <p>从更广泛的角度看，视频生成对 Physical AI 的长期价值主要体现在三个层面：通过预测学习世界知识，通过生成拓展训练数据，以及通过未来状态推演辅助决策与控制。</p>
-
-<p>对我而言，最终的检验仍然在动作上：模型从视频里学到的知识，能否让它在陌生的物理环境中做出更合适的反应？</p>
-
+<p>生成是学习、表达和推演世界知识的手段，而非物理智能的最终目标。真正重要的是，这些知识能否转化为对物理世界的理解与泛化控制能力（可参考我之前发的苏昊老师的报告，非常有insight）。</p>
 <h2 id="embodiments">五、从 FSD 到 Optimus：构建共同的 Physical AI 基座</h2>
-
 <p>Tesla 在 FSD、Robotaxi 和 Optimus 之间共享 UVE，可能是 V15 最具战略意义的变化。</p>
-
 <p>自动驾驶与机器人操作虽然具有不同的动作空间和交互动力学，但面对的是同一个物理世界。通过统一的视觉基础模型，不同业务将不再局限于共享算力、训练基础设施和工程经验，而有机会直接共享模型能力，实现世界知识的跨场景、跨本体积累与迁移。</p>
-
-<p>当然，共享世界知识不等于共享动作能力。不同本体仍然需要与自身动力学相匹配的交互数据与控制学习。统一的应该是对物理世界的理解，而非具体的执行方式。</p>
-
+<p>当然，共享世界知识不等于共享动作能力。不同本体仍然需要各自的真实交互数据与控制学习。统一的应该是对物理世界的理解，而非具体的执行方式。</p>
 <p>如果这一路线得到充分验证，Tesla 的长期技术壁垒将不再只是驾驶数据规模，而是一个连接互联网视觉数据、真实车队、机器人交互与世界模型的持续学习体系。</p>
-
 <h2 id="outlook">六、总结与思考</h2>
-
 <p>如果说 FSD V12 的核心突破是端到端学习，那么 V15 更值得关注的是 Physical AI 的泛化与 Scaling 路径。</p>
-
 <p>其背后最值得关注的是两个基础问题：</p>
-
 <ul>
-
 <li>统一视觉表征：能否建立通用且具有物理意义的视觉表征，作为不同场景、任务和智能本体的共同基座？</li>
-
 <li>视觉自监督 Scaling：能否充分利用海量视觉数据自身蕴含的监督信号，使视觉智能获得类似语言智能的 Scaling 能力？</li>
-
 </ul>
-
 <p>三维视觉、VLM、世界模型、视频生成与动作学习的价值，最终取决于能否帮助模型获得更通用的世界知识，并将其转化为真实物理环境中的泛化能力。</p>
-
 <p>从这个角度看，FSD V15 最重要的意义并非某一种具体的技术架构，而是其展现出的发展趋势：</p>
-
-<p><strong>Physical AI 正在从规模化学习特定任务，走向规模化学习物理世界。</strong></p>
+<p>Physical AI 正在从规模化学习特定任务，走向规模化学习物理世界。</p>
 <h2 id="references">参考资料</h2><ol class="refs"><li id="ref-1"><a href="https://x.com/Tesla/status/2124222447855743019">Tesla · FSD V15 rollout &amp; Reality View</a> · <a href="https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/">含原帖引文的报道</a></li>
 <li id="ref-2"><a href="https://x.com/TeslaSI/status/2124223658680061958">Tesla Super Intelligence · FSD V15 release notes</a> · <a href="https://electrek.co/2026/11/21/tesla-fsd-v15-rollout-25x-safety-reality-view/">含原帖引文的报道</a></li>
 <li id="ref-3"><a href="https://x.com/elonmusk/status/2124458557525397780">Elon Musk · Reality View architecture and timing</a> · <a href="https://www.notateslaapp.com/news/5068/how-teslas-fsd-v15-reality-view-actually-works-video">含原帖引文的报道</a></li>

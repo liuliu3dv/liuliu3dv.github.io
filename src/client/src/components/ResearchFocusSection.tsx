@@ -1,11 +1,13 @@
+import { ArrowRight } from "lucide-react";
 import { Language, ResearchFocusItem } from "../types";
 
 interface ResearchFocusSectionProps {
   items: ResearchFocusItem[];
   language: Language;
+  projectLinks: ReadonlyMap<string, string>;
 }
 
-export function ResearchFocusSection({ items, language }: ResearchFocusSectionProps) {
+export function ResearchFocusSection({ items, language, projectLinks }: ResearchFocusSectionProps) {
   if (!items?.length) return null;
 
   return (
@@ -31,11 +33,20 @@ export function ResearchFocusSection({ items, language }: ResearchFocusSectionPr
               {language === "zh" ? item.description_zh : item.description}
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {item.projects.map((project) => (
-                <span key={project} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground">
-                  {project}
-                </span>
-              ))}
+              {item.projects.map((project) => {
+                const href = projectLinks.get(project);
+                return href ? (
+                  <a
+                    key={project}
+                    href={href}
+                    className="inline-flex items-center gap-1 rounded-full border border-primary/15 bg-secondary px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:bg-accent hover:underline"
+                  >
+                    {project}<ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span key={project} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground">{project}</span>
+                );
+              })}
             </div>
           </article>
         ))}

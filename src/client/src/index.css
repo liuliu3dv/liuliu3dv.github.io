@@ -177,6 +177,18 @@
 }
 
 @layer components {
+  .home-entry {
+    @apply flex flex-col items-start gap-4 rounded-lg border bg-card p-4 sm:flex-row sm:gap-6 sm:p-5;
+  }
+
+  .home-entry-media {
+    @apply relative block aspect-video w-full shrink-0 overflow-hidden rounded-sm border bg-white sm:w-52 lg:w-64;
+  }
+
+  .home-entry-media > * {
+    @apply absolute inset-0 h-full w-full;
+  }
+
   /**
    * Custom container utility that centers content and adds responsive padding.
    *

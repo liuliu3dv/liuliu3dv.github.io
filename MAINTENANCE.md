@@ -88,7 +88,7 @@
 
 英文内容使用原字段，中文内容使用带 `_zh` 后缀的字段，例如 `bio` / `bio_zh`、`content` / `content_zh`。论文题目和作者保持原始英文，不做翻译。
 
-首页简介使用 `profile.bio_short` / `bio_short_zh`，个人介绍页继续使用完整的 `bio` / `bio_zh`。当前工作与开源项目的介绍各保留一句，栏目按 Current work、News、Open-source work & technical reports、Technical talks、Selected publications 排列。
+首页简介使用 `profile.bio_short` / `bio_short_zh`，个人介绍页继续使用完整的 `bio` / `bio_zh`。当前工作与开源项目的介绍各保留一句，栏目按 Current work、News、Open-source work & technical reports、Technical talks & blog、Selected publications 排列。
 
 动画预览可使用 MP4，配套同名 `-poster.jpg` 封面，例如 `demo.mp4` 与 `demo-poster.jpg`。预览仅在进入视口时播放，系统要求减少动画时显示封面。原始 GIF 与照片保留，网页引用优化副本。
 
@@ -102,7 +102,7 @@
 
 在 `src/blog/posts/` 下为每篇文章建一个目录，目录名即永久链接中的文章名称。复制首篇的 `meta.json`，填写 ISO 日期、两种语言的标题、摘要、标签和引用列表。正文分别写入 `zh.html` 和 `en.html`。两种语言的二级标题使用相同的英文 id，目录与语言切换就能定位同一节。正文用 `[1,2]` 引用列表中从 1 开始的条目。
 
-`npm run dev` 与 `npm run build` 启动前会生成按日期倒序排列的索引和双语静态页。修改文章时可在 `src/` 下重新运行 `node blog/build.mjs` 刷新预览。发布时将 `dist/blog/` 同步到根目录 `blog/`。英文入口为 `/blog/`，中文入口为 `/blog/zh/`。
+`npm run dev` 与 `npm run build` 启动前会生成按日期倒序排列的索引和双语静态页。修改文章时可在 `src/` 下重新运行 `node blog/build.mjs` 刷新预览。发布时将 `dist/blog/` 同步到根目录 `blog/`。英文入口为 `/blog/`，中文入口为 `/blog/zh/`。首页的「技术分享与博客」栏目将同一批文章与技术报告按日期从新到旧排列。
 
 ## 如何构建与发布
 

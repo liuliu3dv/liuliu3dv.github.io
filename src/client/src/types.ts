@@ -91,6 +91,7 @@ export interface Paper {
   project_page: string;
   tags: string[];
   thumbnail?: string;
+  thumbnail_aspect_ratio?: string;
 }
 
 export interface SiteData {

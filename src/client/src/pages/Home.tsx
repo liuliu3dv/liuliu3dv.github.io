@@ -10,22 +10,30 @@ import { ProfileCard } from "@/components/ProfileCard";
 import { PublicationList } from "@/components/PublicationList";
 import { ResearchFocusSection } from "@/components/ResearchFocusSection";
 import { VisitorCounter } from "@/components/VisitorCounter";
-import { TalkSection } from "@/components/TalkSection";
+import { TalksAndBlogSection } from "@/components/TalksAndBlogSection";
+import { publicationId, publicationName } from "@/lib/publications";
 import siteData from "../data.json";
 import { Language, SiteData } from "../types";
 
-type Page = "home" | "publications" | "about";
+const data = siteData as SiteData;
+const publicationsRoute = "#/publications";
+const featuredNames = new Set(["CogWAM", "ReWAM", "Ego4WAM", "IGGT4D", "Uni3R", "RoboTransfer"]);
+const featuredPapers = data.papers.filter((paper) => featuredNames.has(publicationName(paper.title)));
+const projectLinks = new Map(data.papers.map((paper) => {
+  const project = publicationName(paper.title);
+  const prefix = featuredNames.has(project) ? "#" : `${publicationsRoute}/`;
+  return [project, `${prefix}${publicationId(paper.title)}`];
+}));
 
-function pageFromHash(): Page {
-  if (window.location.hash === "#/publications") return "publications";
-  if (window.location.hash === "#/about") return "about";
+function pageFromHash(hash: string) {
+  if (hash === publicationsRoute || hash.startsWith(`${publicationsRoute}/`)) return "publications";
+  if (hash === "#/about") return "about";
   return "home";
 }
 
 export default function Home() {
-  const data = siteData as SiteData;
-  const [page, setPage] = useState<Page>(pageFromHash);
   const [hash, setHash] = useState(() => window.location.hash);
+  const page = pageFromHash(hash);
   const [language, setLanguage] = useState<Language>(() => {
     const saved = window.localStorage.getItem("site-language");
     if (saved === "en" || saved === "zh") return saved;
@@ -34,17 +42,17 @@ export default function Home() {
   const zh = language === "zh";
 
   useEffect(() => {
-    const navigate = () => {
-      setPage(pageFromHash());
-      setHash(window.location.hash);
-    };
+    const navigate = () => setHash(window.location.hash);
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
 
   useEffect(() => {
-    if (page === "home" && hash === "#talks") {
-      document.getElementById("talks")?.scrollIntoView({ behavior: "instant", block: "start" });
+    const id = page === "publications" ? hash.slice(publicationsRoute.length + 1) : hash.slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+      if (id.startsWith("publication-")) target.focus({ preventScroll: true });
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -57,13 +65,12 @@ export default function Home() {
     document.title = `${zh ? "刘浏" : "Liu Liu"} | ${names[page]}`;
   }, [language, page, zh]);
 
-  const navigation: { page: Page; href: string; label: string }[] = [
+  const navigation = [
     { page: "home", href: "#/", label: zh ? "首页" : "Home" },
-    { page: "publications", href: "#/publications", label: zh ? "发表物" : "Publications" },
+    { page: "blog", href: zh ? "/blog/zh/" : "/blog/", label: zh ? "博客" : "Blog" },
+    { page: "publications", href: publicationsRoute, label: zh ? "发表物" : "Publications" },
     { page: "about", href: "#/about", label: zh ? "个人介绍" : "About" },
   ];
-  const featuredNames = ["CogWAM:", "ReWAM:", "Ego4WAM:", "IGGT4D:", "EmbodiedGen V2:", "HoloAgent-0:", "Uni3R:", "RoboTransfer:"];
-  const featuredPapers = data.papers.filter((paper) => featuredNames.some((name) => paper.title.startsWith(name)));
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary/10">
@@ -77,9 +84,6 @@ export default function Home() {
                   {item.label}
                 </a>
               ))}
-              <a href={zh ? "/blog/zh/" : "/blog/"} className="border-b-2 border-transparent py-2 text-muted-foreground transition-colors hover:text-primary">
-                {zh ? "博客" : "Blog"}
-              </a>
             </nav>
             <LanguageToggle language={language} onChange={setLanguage} />
           </div>
@@ -91,13 +95,13 @@ export default function Home() {
           <>
             <HeroSection profile={data.profile} language={language} />
             <div className="space-y-16 border-t py-14">
-              {data.research_focus && <ResearchFocusSection items={data.research_focus} language={language} />}
+              {data.research_focus && <ResearchFocusSection items={data.research_focus} language={language} projectLinks={projectLinks} />}
               <NewsSection news={data.news.slice(0, 6)} language={language} />
               {data.open_source?.length ? <OpenSourceSection items={data.open_source} language={language} /> : null}
-              <TalkSection language={language} />
+              <TalksAndBlogSection language={language} />
               <section>
-                <PublicationList papers={featuredPapers} language={language} title={zh ? "代表性发表物" : "Selected publications"} description={zh ? "围绕世界动作模型与三维视觉的近期代表性工作。" : "A selection of recent work across world models and 3D vision."} />
-                <a href="#/publications" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">{zh ? "查看全部发表物" : "View all publications"} <ArrowRight className="h-4 w-4" /></a>
+                <PublicationList featured papers={featuredPapers} language={language} title={zh ? "代表性发表物" : "Selected publications"} description={zh ? "围绕世界动作模型与三维视觉的近期代表性工作。" : "A selection of recent work across world models and 3D vision."} />
+                <a href={publicationsRoute} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">{zh ? "查看全部发表物" : "View all publications"} <ArrowRight className="h-4 w-4" /></a>
               </section>
             </div>
           </>

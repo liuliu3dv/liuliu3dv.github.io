@@ -35,7 +35,7 @@ ${alternatives}
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/#/">${c.name}</a>
-<div class="controls"><nav aria-label="${c.primary}"><a href="/#/">${c.home}</a><a href="/#/publications">${c.pubs}</a><a href="/#/about">${c.about}</a><a class="active" href="${url(lang)}" ${slug ? "" : 'aria-current="page"'}>${c.blog}</a></nav>
+<div class="controls"><nav aria-label="${c.primary}"><a href="/#/">${c.home}</a><a class="active" href="${url(lang)}" ${slug ? "" : 'aria-current="page"'}>${c.blog}</a><a href="/#/publications">${c.pubs}</a><a href="/#/about">${c.about}</a></nav>
 <nav class="languages" aria-label="Language / 语言">${switcher}</nav></div></div></header>
 <main>${main}</main>
 <footer><a href="/#/">© ${c.name}</a></footer>
@@ -50,6 +50,18 @@ function index(posts, lang) {
   const entries = posts.map(p => `<article class="entry"><div class="date">${stamp(p, lang)}</div>
 <div><h2><a href="${url(lang, p.slug)}">${escape(p[lang].title)}</a></h2><p>${escape(p[lang].summary)}</p><small>${tags(p, lang)}</small></div></article>`).join("\n");
   return layout(lang, "", c.title, c.intro, `<div class="index"><h1>${escape(c.title)}</h1><p class="intro">${c.intro}</p><div class="entries">${entries}</div></div>`);
+}
+
+function coverFigure(cover, lang) {
+  if (!cover) return "";
+  const { alt, fallback, caption, videoLabel, sourceLabel } = cover[lang];
+  return `<figure class="hero-figure">
+<a class="hero-shot" href="${escape(cover.video)}">
+<img src="${escape(cover.image)}" alt="${escape(alt)}" onerror="this.parentElement.classList.add('missing')">
+<span>${escape(fallback)}</span>
+</a>
+<figcaption>${escape(caption)} <a href="${escape(cover.video)}">${escape(videoLabel)}</a> · <a href="${escape(cover.source)}">${escape(sourceLabel)}</a></figcaption>
+</figure>`;
 }
 
 async function article(post, lang) {
@@ -69,6 +81,7 @@ async function article(post, lang) {
   return layout(lang, post.slug, edition.title, edition.summary, `<article class="post">
 <div class="mast"><a class="back" href="${url(lang)}">← ${c.back}</a>
 <h1>${escape(edition.title)}</h1><p class="byline">${c.name} <span>·</span> ${stamp(post, lang)}</p><small>${tags(post, lang)}</small></div>
+${coverFigure(post.cover, lang)}
 <div class="reading"><aside><details open><summary>${c.contents}</summary><ol>${contents}</ol></details></aside>
 <div class="prose">${body}<h2 id="references">${c.sources}</h2><ol class="refs">${references}</ol>
 <a class="back" href="${url(lang)}">← ${c.back}</a></div></div></article>`);

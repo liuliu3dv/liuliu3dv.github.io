@@ -88,7 +88,7 @@
 
 英文内容使用原字段，中文内容使用带 `_zh` 后缀的字段，例如 `bio` / `bio_zh`、`content` / `content_zh`。论文题目和作者保持原始英文，不做翻译。
 
-首页简介使用 `profile.bio_short` / `bio_short_zh`，个人介绍页继续使用完整的 `bio` / `bio_zh`。当前工作与开源项目的介绍各保留一句，栏目按 Current work、News、Open-source work & technical reports、Technical talks & blog、Selected publications 排列。
+首页和个人介绍页共用 `profile.bio` / `bio_zh`。如果设置了 `bio_short` / `bio_short_zh`，首页会优先显示短版。当前工作与开源项目的介绍各保留一句，栏目按 Current work、News、Open-source work & technical reports、Technical talks & blog、Selected publications 排列。
 
 动画预览可使用 MP4，配套同名 `-poster.jpg` 封面，例如 `demo.mp4` 与 `demo-poster.jpg`。预览仅在进入视口时播放，系统要求减少动画时显示封面。原始 GIF 与照片保留，网页引用优化副本。
 

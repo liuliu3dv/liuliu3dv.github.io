@@ -20,10 +20,8 @@
     "citations": 224,
     "h_index": 8,
     "i10_index": 8,
-    "bio_short": "I am the Embodied World Models Lead at Horizon Robotics’ Horizon Labs, working on world action models, 3D generation, and scene understanding. I welcome research collaborations and applicants for World Model internships and full-time roles.",
-    "bio_short_zh": "现任地平线机器人 Horizon Labs 具身世界模型负责人，研究世界动作模型、三维生成与场景理解。欢迎研究合作与技术交流，团队开放 World Model 方向实习及全职岗位。",
-    "bio": "I am the Embodied World Models Lead at Horizon Robotics’ Horizon Labs. I work on world action models, 3D generation, and scene understanding, building on earlier work in 3D perception, 4D labeling, and closed-loop simulation. I welcome research collaborations and technical exchange, and our team has internship and full-time openings in world models.",
-    "bio_zh": "现任地平线机器人 Horizon Labs 具身世界模型负责人，研究世界动作模型、3D生成与场景理解。此前从事3D感知、4D标注与闭环仿真系统研发。欢迎研究合作与技术交流，团队开放世界模型方向实习及全职岗位。"
+    "bio": "I lead the embodied world model team at Horizon Labs, Horizon Robotics. My research focuses on developing foundation models for physical intelligence, spanning world-action models, 3D generation, and scene understanding. I welcome research collaborations and am actively recruiting research interns, full-time researchers, and engineers.",
+    "bio_zh": "我在地平线机器人 Horizon Labs 负责具身世界模型团队。我的研究聚焦于面向物理智能的基础模型，涵盖世界动作模型、三维生成和场景理解。欢迎开展研究合作，团队正在招募研究实习生、全职研究员和工程师。"
   },
   "research_focus": [
     {

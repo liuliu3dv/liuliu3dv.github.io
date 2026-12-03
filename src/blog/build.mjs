@@ -32,6 +32,7 @@ function layout(lang, slug, title, description, main) {
 ${alternatives}
 <link rel="stylesheet" href="/blog/blog.css">
 <script defer src="/blog/language.js"></script>
+<script defer src="/view-counter.js"></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/#/">${c.name}</a>
@@ -49,7 +50,7 @@ function index(posts, lang) {
   const c = copy[lang];
   const entries = posts.map(p => `<article class="entry"><div class="date">${stamp(p, lang)}</div>
 <div><h2><a href="${url(lang, p.slug)}">${escape(p[lang].title)}</a></h2><p>${escape(p[lang].summary)}</p><small>${tags(p, lang)}</small></div></article>`).join("\n");
-  return layout(lang, "", c.title, c.intro, `<div class="index"><h1>${escape(c.title)}</h1><p class="intro">${c.intro}</p><div class="entries">${entries}</div></div>`);
+  return layout(lang, "", c.title, c.intro, `<div class="index"><h1>${escape(c.title)}</h1><p class="intro">${c.intro}</p><span data-view-counter="blog"></span><div class="entries">${entries}</div></div>`);
 }
 
 function coverFigure(cover, lang) {
@@ -80,7 +81,7 @@ async function article(post, lang) {
   const references = post.references.map(([label, href, report], i) => `<li id="ref-${i+1}"><a href="${escape(href)}">${escape(label)}</a>${report ? ` · <a href="${escape(report)}">${lang === "zh" ? "含原帖引文的报道" : "Report quoting the post"}</a>` : ""}</li>`).join("\n");
   return layout(lang, post.slug, edition.title, edition.summary, `<article class="post">
 <div class="mast"><a class="back" href="${url(lang)}">← ${c.back}</a>
-<h1>${escape(edition.title)}</h1><p class="byline">${c.name} <span>·</span> ${stamp(post, lang)}</p><small>${tags(post, lang)}</small></div>
+<h1>${escape(edition.title)}</h1><p class="byline">${c.name} <span>·</span> ${stamp(post, lang)}<span data-view-counter="blog/${escape(post.slug)}"></span></p><small>${tags(post, lang)}</small></div>
 ${coverFigure(post.cover, lang)}
 <div class="reading"><aside><details open><summary>${c.contents}</summary><ol>${contents}</ol></details></aside>
 <div class="prose">${body}<h2 id="references">${c.sources}</h2><ol class="refs">${references}</ol>

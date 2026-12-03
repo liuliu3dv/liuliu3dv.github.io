@@ -16,6 +16,10 @@
 
 访问统计由 `VisitorCounter.tsx` 中的 [Hits](https://hits.sh/docs/) 图片计数器提供，无需注册或后端。统计的是页面加载次数，不是去重人数；本地预览不计数，部署到网站域名后自动启用。统计面板为 `https://hits.sh/liuliu3dv.github.io/`。该第三方服务的可用性不由本仓库保证。
 
+博客索引、每篇博客及在线技术报告使用同一 Hits 服务，通过 `src/client/public/view-counter.js`（部署为 `/view-counter.js`）在内容页加载时统计 PV。`data-view-counter` 指定稳定的计数路径：博客索引为 `blog`，文章为 `blog/<slug>`，技术报告为 `talks/<slug>`。中英文文章使用相同路径，切换语言后重新加载文章仍计一次 PV；在线报告的翻页、语言切换和全屏不重新请求计数器。点击徽标可查看独立的日访问趋势。索引计数不是所有文章 PV 的总和。
+
+新增博客由 `src/blog/build.mjs` 自动生成计数标记；新增技术报告可在标题下加入 `<span data-view-counter="talks/<slug>"></span>`，并在 head 中引用 `<script defer src="/view-counter.js"></script>`。仅正式域名启用；请求失败时不显示徽标，不影响正文。不要在首页或索引的文章卡片嵌入文章的计数徽标，否则会将列表曝光算作阅读。计数从启用后开始，不代表独立读者、实际阅读完成量或下载量，可能受缓存、机器人与拦截器影响。
+
 ## 文件结构
 
 ```

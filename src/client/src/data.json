@@ -29,7 +29,7 @@
       "title_zh": "统一世界动作模型",
       "description": "We aim to build unified language-world-action foundation models. Our work scales internet, egocentric, and robot data through automated annotation, while advancing control-oriented representations and instruction following.",
       "description_zh": "目标是构建统一的语言—世界—动作具身基础模型。通过自动标注扩展互联网、第一视角与机器人数据，研究面向控制的表征与指令遵从。",
-      "projects": ["CogWAM", "ReWAM", "Ego4WAM", "DreamWAM", "Faster-WAM", "RoboTransfer"]
+      "projects": ["HWM-0", "CogWAM", "ReWAM", "Ego4WAM", "DreamWAM", "Faster-WAM", "RoboTransfer"]
     },
     {
       "title": "3D Generation & Interactive Environments",
@@ -133,6 +133,20 @@
   ],
   "open_source": [
     {
+      "title": "HWM-0",
+      "url": "https://horizonrobotics.github.io/HWM/",
+      "description": "A unified world model for robot learning that combines embodied understanding, world prediction, and action generation, trained on over 107,000 hours of human, robot, and simulated interaction data.",
+      "description_zh": "面向机器人学习的统一世界模型，整合具身理解、世界预测与动作生成，基于逾 10.7 万小时的人类、机器人与仿真交互数据训练。",
+      "image": "/projects/hwm-0-opening-hook.mp4",
+      "tags": ["Foundation Model", "World Action Model"],
+      "links": [
+        { "label": "Project", "url": "https://horizonrobotics.github.io/HWM/" },
+        { "label": "Report Preview", "url": "https://horizonrobotics.github.io/HWM/assets/hwm-0-technical-report-preview.pdf" },
+        { "label": "GitHub", "url": "https://github.com/HorizonRobotics/HWM" },
+        { "label": "Models", "url": "https://huggingface.co/collections/HorizonRobotics/hwm" }
+      ]
+    },
+    {
       "title": "HoloAgent-0",
       "url": "https://horizonrobotics.github.io/robot_lab/holoagent/",
       "description": "An embodied agent with 3D spatial memory for navigation and manipulation.",
@@ -187,6 +201,14 @@
     }
   ],
   "news": [
+    {
+      "date": "2026.12",
+      "content": "Horizon Robotics released HWM-0, a unified world model for scalable robot learning from diverse physical experience.",
+      "content_zh": "HWM-0 发布。模型通过统一世界建模，从多源物理交互经验中学习机器人能力。",
+      "link": "https://horizonrobotics.github.io/HWM/",
+      "link_label": "Project",
+      "link_label_zh": "项目主页"
+    },
     {
       "date": "2026.10",
       "content": "IGGT4D accepted to NeurIPS 2026.",
@@ -244,6 +266,17 @@
     }
   ],
   "papers": [
+    {
+      "title": "HWM-0: Scaling Robot Learning through Unified World Modeling",
+      "authors": "Horizon Robotics World Model Team",
+      "venue": "Technical Report Preview",
+      "year": 2026,
+      "paper_link": "https://horizonrobotics.github.io/HWM/assets/hwm-0-technical-report-preview.pdf",
+      "code_link": "",
+      "project_page": "https://horizonrobotics.github.io/HWM/",
+      "tags": ["World Action Model", "Robot Learning"],
+      "thumbnail": "/projects/hwm-0-opening-hook-poster.jpg"
+    },
     {
       "title": "Ego4WAM: What Matters When Scaling Egocentric Human Data for Robot Learning?",
       "roles": ["project_lead"],

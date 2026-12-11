@@ -27,11 +27,12 @@ export function OpenSourceSection({ items, language }: OpenSourceSectionProps) {
                 <MediaPreview
                   src={item.image}
                   alt={item.title}
-                  className="h-44 w-full object-cover object-center"
+                  className="relative aspect-video w-full bg-black [&>*]:absolute [&>*]:inset-0"
+                  fit="contain"
                 />
               </a>
             ) : (
-              <div className="h-44 w-full bg-muted" />
+              <div className="aspect-video w-full bg-muted" />
             )}
             <div className="space-y-3 p-4">
               <div className="space-y-2">
@@ -80,7 +81,7 @@ export function OpenSourceSection({ items, language }: OpenSourceSectionProps) {
                       >
                         <Icon className="h-3.5 w-3.5" />
                         {language === "zh"
-                          ? ({ Project: "项目主页", Paper: "论文", Code: "代码" } as Record<string, string>)[link.label] || link.label
+                          ? ({ Project: "项目主页", Paper: "论文", Code: "代码", "Report Preview": "报告预览", Models: "模型权重" } as Record<string, string>)[link.label] || link.label
                           : link.label}
                       </a>
                     );

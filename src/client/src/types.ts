@@ -42,6 +42,8 @@ export interface NewsItem {
   content: string;
   content_zh?: string;
   link?: string;
+  link_label?: string;
+  link_label_zh?: string;
 }
 
 export interface ResearchFocusItem {

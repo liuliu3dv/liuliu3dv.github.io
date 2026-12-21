@@ -30,6 +30,7 @@ export interface OpenSourceLink {
   description?: string;
   description_zh?: string;
   image?: string;
+  poster?: string;
   tags?: string[];
   links?: Array<{
     label: string;
@@ -39,6 +40,7 @@ export interface OpenSourceLink {
 
 export interface NewsItem {
   date: string;
+  projects?: string[];
   content: string;
   content_zh?: string;
   link?: string;
@@ -83,6 +85,8 @@ export interface ServiceItem {
 }
 
 export interface Paper {
+  summary?: string;
+  summary_zh?: string;
   roles?: Array<"project_lead" | "corresponding_author">;
   title: string;
   authors: string;

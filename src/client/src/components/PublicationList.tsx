@@ -81,6 +81,11 @@ export function PublicationList({ papers, language, title, description, featured
                 ))}
               </div>
               
+              {paper.summary && (
+                <p className="text-sm leading-relaxed">
+                  {language === "zh" ? paper.summary_zh || paper.summary : paper.summary}
+                </p>
+              )}
               <div className="flex flex-wrap gap-3 pt-1">
                 {paper.paper_link && (
                   <a href={paper.paper_link} target="_blank" rel="noreferrer" 

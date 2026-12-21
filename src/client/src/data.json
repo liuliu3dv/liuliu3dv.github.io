@@ -29,21 +29,21 @@
       "title_zh": "统一世界动作模型",
       "description": "We aim to build unified language-world-action foundation models. Our work scales internet, egocentric, and robot data through automated annotation, while advancing control-oriented representations and instruction following.",
       "description_zh": "目标是构建统一的语言—世界—动作具身基础模型。通过自动标注扩展互联网、第一视角与机器人数据，研究面向控制的表征与指令遵从。",
-      "projects": ["HWM-0", "CogWAM", "ReWAM", "Ego4WAM", "DreamWAM", "Faster-WAM", "RoboTransfer"]
+      "projects": ["HWM-0", "WAX", "CogWAM", "ReWAM", "Ego4WAM", "DreamWAM", "Faster-WAM", "RoboTransfer"]
     },
     {
       "title": "3D Generation & Interactive Environments",
       "title_zh": "3D生成及可交互环境",
-      "description": "We develop interactive 3D worlds for robot training and evaluation. Our work combines simulation-ready generation, in-place scene completion, and controllable digital twins for data and trajectory synthesis.",
-      "description_zh": "面向机器人训练与评测，构建可交互的3D世界。结合仿真就绪的场景生成、原位补全与可控数字孪生，支持数据和操作轨迹合成。",
-      "projects": ["EmbodiedGen", "EmbodiedGen V2", "3D-Fixer", "ManiSplat"]
+      "description": "We build interactive 3D environments for robot training and evaluation. We study how to keep generated videos consistent in 3D and how policies trained in simulation handle real fabrics.",
+      "description_zh": "为机器人训练与评测构建可交互的三维环境，研究如何保持生成视频的三维一致性，以及如何将仿真中学到的柔性物体操作策略迁移到真机。",
+      "projects": ["VideoSGR", "SimWeaver", "FabricBench", "EmbodiedGen", "EmbodiedGen V2", "3D-Fixer", "ManiSplat"]
     },
     {
       "title": "3D Reconstruction & Understanding",
       "title_zh": "3D重建及理解",
       "description": "We develop feed-forward 3D foundation models for scene reconstruction and understanding. We study streaming geometry, instance understanding, and persistent spatial memory to support perception and closed-loop execution.",
       "description_zh": "面向具身Agent，研究前馈式3D基础模型，实现统一的场景重建与理解。结合流式几何、实例理解与持久化空间记忆，支持感知和执行闭环。",
-      "projects": ["HoloAgent-0", "IGGT4D", "Uni3R"]
+      "projects": ["HoloAgent-1", "HoloAgent-0", "IGGT4D", "Uni3R"]
     }
   ],
   "experience": [
@@ -58,12 +58,12 @@
       "summary": "Lead embodied world model research, coordinating technical planning and the development of research prototypes into working systems.",
       "summary_zh": "负责具身世界模型方向的技术规划与研究协同，推进原型向可用系统转化。",
       "highlights": [
-        "Data and model development: advance multimodal data scaling and automated annotation, alongside semantic execution interfaces and control representations (CogWAM, ReWAM, Ego4WAM).",
+        "Data and model development: advance multimodal data scaling and automated annotation, alongside task understanding, control representations and cross-embodiment learning (CogWAM, ReWAM, Ego4WAM, WAX).",
         "Simulation infrastructure: advance world generation, scene completion, and controllable digital twins for robot training and manipulation trajectory synthesis (EmbodiedGen / V2, 3D-Fixer, ManiSplat).",
         "Spatial perception and memory: coordinate research on streaming 4D understanding and its 147K-sequence data system (IGGT4D), unified reconstruction and semantics (Uni3R), and persistent 3D memory (HoloAgent-0)."
       ],
       "highlights_zh": [
-        "数据与模型研发：推进多模态数据扩展和自动标注，以及语义执行接口与控制表征研究（CogWAM、ReWAM、Ego4WAM）。",
+        "数据与模型研发：推进多模态数据扩展和自动标注，研究任务理解、控制表征与跨本体学习（CogWAM、ReWAM、Ego4WAM、WAX）。",
         "仿真基础设施：推进世界生成、场景补全与可控数字孪生研发，支持机器人训练和操作轨迹合成（EmbodiedGen / V2、3D-Fixer、ManiSplat）。",
         "空间感知与记忆：协同推进流式4D理解及14.7万序列数据体系（IGGT4D）、统一重建与语义理解（Uni3R）、持久化3D空间记忆（HoloAgent-0）。"
       ]
@@ -147,31 +147,20 @@
       ]
     },
     {
-      "title": "HoloAgent-0",
-      "url": "https://horizonrobotics.github.io/robot_lab/holoagent/",
-      "description": "An embodied agent with 3D spatial memory for navigation and manipulation.",
-      "description_zh": "融合3D空间记忆、导航与操作的具身Agent。",
-      "tags": [
-        "Embodied AI",
-        "Agent",
-        "Robotics",
-        "v0"
-      ],
+      "title": "HoloAgent",
+      "url": "https://horizonrobotics.github.io/robot_lab/holoagent_1/",
+      "description": "HoloAgent-0 uses 3D spatial memory for navigation and manipulation. HoloAgent-1 coordinates five robots across 15 laundry subtasks, from receiving a bag to folding clothes.",
+      "description_zh": "HoloAgent-0 通过三维空间记忆统一导航与操作。HoloAgent-1 进一步协调五台不同形态的机器人，协作完成从接收衣袋到折叠衣物的 15 个子任务。",
+      "image": "/projects/holoagent-laundry.gif",
+      "poster": "/projects/holoagent-1-overview.jpg",
+      "tags": ["3D Spatial Memory", "Multi-Robot Coordination"],
       "links": [
-        {
-          "label": "Project",
-          "url": "https://horizonrobotics.github.io/robot_lab/holoagent/"
-        },
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2606.23565"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/HorizonRobotics/HoloAgent"
-        }
-      ],
-      "image": "/projects/holoagent-navigation_dance.mp4"
+        { "label": "HoloAgent-1", "url": "https://horizonrobotics.github.io/robot_lab/holoagent_1/" },
+        { "label": "Report", "url": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/HoloAgent-1-Technical-Report.pdf" },
+        { "label": "HoloAgent-0", "url": "https://horizonrobotics.github.io/robot_lab/holoagent/" },
+        { "label": "Paper", "url": "https://arxiv.org/abs/2606.23565" },
+        { "label": "GitHub", "url": "https://github.com/HorizonRobotics/HoloAgent" }
+      ]
     },
     {
       "title": "EmbodiedGen V2",
@@ -201,6 +190,33 @@
     }
   ],
   "news": [
+    {
+      "date": "2026.12",
+      "projects": [
+        "CogWAM",
+        "SimWeaver",
+        "FabricBench"
+      ],
+      "content": "accepted to ICLR 2027.",
+      "content_zh": "被 ICLR 2027 接收。"
+    },
+    {
+      "date": "2026.12",
+      "projects": [
+        "Faster-WAM",
+        "VideoSGR"
+      ],
+      "content": "accepted to AAAI 2027.",
+      "content_zh": "被 AAAI 2027 接收。"
+    },
+    {
+      "date": "2026.12",
+      "content": "We released the HoloAgent-1 technical report on navigation, manipulation and multi-robot coordination.",
+      "content_zh": "HoloAgent-1 技术报告发布，介绍如何统一导航、操作与异构多机器人协作。",
+      "link": "https://horizonrobotics.github.io/robot_lab/holoagent_1/",
+      "link_label": "Project",
+      "link_label_zh": "项目主页"
+    },
     {
       "date": "2026.12",
       "content": "Horizon Robotics released HWM-0, a unified world model for scalable robot learning from diverse physical experience.",
@@ -278,6 +294,76 @@
       "thumbnail": "/projects/hwm-0-opening-hook-poster.jpg"
     },
     {
+      "title": "HoloAgent-1 Technical Report",
+      "authors": "Xiaolin Zhou, Tingyang Xiao, Pengna Li, Jialiang Han, Boyang Yu, Zhijie Ni, Liu Liu, Yucheng Wang, Zhizhong Su",
+      "venue": "Technical Report",
+      "year": 2026,
+      "paper_link": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/HoloAgent-1-Technical-Report.pdf",
+      "code_link": "",
+      "project_page": "https://horizonrobotics.github.io/robot_lab/holoagent_1/",
+      "tags": [
+        "Robot-Use Agent",
+        "Multi-Robot Coordination"
+      ],
+      "thumbnail": "/projects/holoagent-1-overview.jpg"
+    },
+    {
+      "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+      "roles": [
+        "project_lead"
+      ],
+      "authors": "Zhihao Sun, Xinjiang Wang, Yujian Hu, Liu Liu, Yuhan Guo, Haoyi Jiang, Xia Chen, Taojun Ding, Zhizhong Su, Yu-Gang Jiang, Zuxuan Wu",
+      "venue": "arXiv",
+      "year": 2026,
+      "paper_link": "https://arxiv.org/abs/2612.06185",
+      "code_link": "",
+      "project_page": "",
+      "tags": [
+        "World Action Model",
+        "Cross-Embodiment",
+        "Robot Learning"
+      ],
+      "thumbnail": "/projects/wax-teaser.png",
+      "thumbnail_aspect_ratio": "944 / 578"
+    },
+    {
+      "title": "VideoSGR: Joint Semantic-Geometric Reinforcement for 3D-Consistent Video Generation",
+      "roles": [
+        "project_lead"
+      ],
+      "authors": "Puxin Yan, Hui-Ze Tan, Tianxin Huang, Heiteur Li, Xinjie Wang, Zhizhong Su, Wei Sui, Liu Liu, Shenghua Gao",
+      "venue": "AAAI",
+      "year": 2027,
+      "paper_link": "https://arxiv.org/abs/2612.03521",
+      "code_link": "",
+      "project_page": "",
+      "tags": [
+        "Video Generation",
+        "3D Consistency",
+        "GRPO"
+      ],
+      "thumbnail": "/projects/videosgr-teaser.webp",
+      "summary": "VideoSGR rewards both geometric and semantic consistency across frames during GRPO post-training. The generated videos preserve 3D structure more reliably without losing visual quality.",
+      "summary_zh": "VideoSGR 将跨帧几何与语义一致性作为奖励信号，通过 GRPO 后训练显著提升生成视频的三维一致性，同时保持视觉质量。"
+    },
+    {
+      "title": "FabricBench: A Standardized Policy Benchmark for Bimanual Fabric Manipulation with a Contact-Driven Deformable Simulator",
+      "authors": "Wenkang Hu, Haoran Wang, Liu Liu, Wenchao Huang, Yiji Chen, Mengao Zhao, Xincheng Tang, Zhengjie Shu, Lai Jiang, Wei Li, Zhendong Wang, Zhizhong Su, Huamin Wang, Ruigang Yang",
+      "venue": "ICLR",
+      "year": 2027,
+      "paper_link": "https://arxiv.org/abs/2611.31577",
+      "code_link": "",
+      "project_page": "https://fabricbench.github.io/",
+      "tags": [
+        "Bimanual Manipulation",
+        "Simulation",
+        "Benchmark"
+      ],
+      "thumbnail": "/projects/fabricbench-teaser.webp",
+      "summary": "FabricBench uses a contact-driven simulator and 10,000 fabric assets to evaluate how VLA and WAM policies generalize to changes in fabric shape and appearance across six bimanual tasks.",
+      "summary_zh": "FabricBench 基于接触力驱动的柔性物体仿真器，提供 1 万个仿真资产和六项双臂操作任务，评测 VLA 与 WAM 对织物形变和外观变化的泛化能力。"
+    },
+    {
       "title": "Ego4WAM: What Matters When Scaling Egocentric Human Data for Robot Learning?",
       "roles": ["project_lead"],
       "authors": "Zhihao Sun, Liu Liu, Xinjiang Wang, Haoyi Jiang, Wei Feng, Huiqiang Zhang, Xiaosong Jia, Zhizhong Su, Zuxuan Wu",
@@ -307,8 +393,10 @@
       "title": "CogWAM: Aligning Semantic Cognition with World Action Modeling via Event-Driven Interfaces",
       "roles": ["project_lead"],
       "authors": "Sen Wang, Liu Liu, Xinjiang Wang, Zequn Chen, Haoyi Jiang, Taojun Ding, Tingyang Xiao, Zhizhong Su, Jie Wang, Sanping Zhou",
-      "venue": "arXiv",
-      "year": 2026,
+      "venue": "ICLR",
+      "year": 2027,
+      "summary": "CogWAM updates its semantic state when a task progresses, so future prediction and action generation follow the same subtask. This was an early step toward embodied understanding in HWM-0.",
+      "summary_zh": "CogWAM 通过事件驱动的语义状态更新，让未来预测与动作生成跟随任务进展。这也是我们对 HWM-0 具身理解能力的早期探索。",
       "paper_link": "https://arxiv.org/abs/2609.37721",
       "code_link": "https://github.com/HorizonRobotics/CogWAM",
       "project_page": "https://horizonrobotics.github.io/CogWAM/",
@@ -344,11 +432,13 @@
     {
       "title": "Faster-WAM: Efficient Inference-Time Future Conditioning for Robust World Action Models",
       "authors": "Weiheng Zhao, Haoyi Jiang, Xin Shi, Liu Liu, Fan Huang, Zhizhong Su, Wei Sui, Xinggang Wang",
-      "venue": "arXiv",
-      "year": 2026,
+      "venue": "AAAI",
+      "year": 2027,
+      "summary": "Faster-WAM runs the video model once and limits interactions between video and action features. This speeds up inference while retaining the generalization benefits of future prediction. We use it widely on real robots and in HWM-0’s Fast mode.",
+      "summary_zh": "Faster-WAM 通过单次视频前向计算和稀疏的视动交互加快推理，同时保留未来预测带来的泛化能力。我们已在真机上广泛部署这一方案，并将其集成到 HWM-0 的 Fast 模式中。",
       "paper_link": "https://arxiv.org/abs/2608.04404",
       "thumbnail": "/projects/faster-wam-teaser.webp",
-      "code_link": "",
+      "code_link": "https://github.com/hustvl/FasterWAM",
       "project_page": "",
       "tags": [
         "World Action Model",
@@ -439,8 +529,10 @@
     {
       "title": "SimWeaver: Zero-Shot RGB Sim-to-Real for Deformable Manipulation",
       "authors": "Wenkang Hu, Haoran Wang, Yitong Li, Liu Liu, Mengao Zhao, Lai Jiang, Xincheng Tang, Junhang Wei, Zhengjie Shu, Zhendong Wang, Zhizhong Su, Huamin Wang, Ruigang Yang",
-      "venue": "NeurIPS (under review)",
-      "year": 2026,
+      "venue": "ICLR",
+      "year": 2027,
+      "summary": "With just 200 simulated trajectories per task, SimWeaver transfers RGB policies directly to real robots without fine-tuning. The policies averaged 91.3% success across five deformable manipulation tasks.",
+      "summary_zh": "SimWeaver 每项任务仅用 200 条仿真轨迹训练基于 RGB 的策略，零样本迁移到真机后，在五项柔性物体操作任务上的平均成功率达 91.3%。",
       "paper_link": "https://arxiv.org/abs/2606.15338",
       "code_link": "https://github.com/simWeaver/SimWeaver",
       "project_page": "https://simweaver.github.io/",

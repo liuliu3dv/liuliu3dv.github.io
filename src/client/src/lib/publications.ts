@@ -1,5 +1,5 @@
 export function publicationName(title: string) {
-  return title.split(":", 1)[0];
+  return title.split(":", 1)[0].replace(/ Technical Report$/, "");
 }
 
 export function publicationId(title: string) {

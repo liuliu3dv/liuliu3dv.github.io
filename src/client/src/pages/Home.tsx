@@ -17,7 +17,7 @@ import { Language, SiteData } from "../types";
 
 const data = siteData as SiteData;
 const publicationsRoute = "#/publications";
-const featuredNames = new Set(["CogWAM", "ReWAM", "Ego4WAM", "IGGT4D", "Uni3R", "RoboTransfer"]);
+const featuredNames = new Set(["WAX", "CogWAM", "ReWAM", "Ego4WAM", "IGGT4D", "Uni3R", "RoboTransfer"]);
 const featuredPapers = data.papers.filter((paper) => featuredNames.has(publicationName(paper.title)));
 const projectLinks = new Map(data.papers.map((paper) => {
   const project = publicationName(paper.title);
@@ -96,7 +96,7 @@ export default function Home() {
             <HeroSection profile={data.profile} language={language} />
             <div className="space-y-16 border-t py-14">
               {data.research_focus && <ResearchFocusSection items={data.research_focus} language={language} projectLinks={projectLinks} />}
-              <NewsSection news={data.news.slice(0, 6)} language={language} />
+              <NewsSection news={data.news.slice(0, 6)} language={language} projectLinks={projectLinks} />
               {data.open_source?.length ? <OpenSourceSection items={data.open_source} language={language} /> : null}
               <TalksAndBlogSection language={language} />
               <section>

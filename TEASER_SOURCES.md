@@ -4,6 +4,11 @@ The following thumbnails reuse the original paper or official project figures. I
 
 | Asset | Source | Original image |
 | --- | --- | --- |
+| /projects/holoagent-laundry.gif | [Project](https://horizonrobotics.github.io/robot_lab/holoagent_1/) | [Laundry demonstration](https://horizonrobotics.github.io/robot_lab/holoagent_1/assets/laundry-three-robot-types-motion-review.gif) |
+| /projects/holoagent-1-overview.jpg | [Project](https://horizonrobotics.github.io/robot_lab/holoagent_1/) | [Video poster](https://horizonrobotics.github.io/robot_lab/holoagent_1/assets/overview-holoagent-1-en-clean-laundry.jpg) |
+| /projects/videosgr-teaser.webp | [Paper](https://arxiv.org/html/2612.03521v1) | [Figure 1](https://arxiv.org/html/2612.03521v1/teaser3.png) |
+| /projects/fabricbench-teaser.webp | [Paper](https://arxiv.org/html/2611.31577v1) | [Figure 1](https://arxiv.org/html/2611.31577v1/overview_fabricbench.png) |
+| /projects/wax-teaser.png | [Paper](https://arxiv.org/html/2612.06185v1) | [Figure 1](https://arxiv.org/html/2612.06185v1/_teaser.png) |
 | /projects/instructmove-teaser.webp | [Paper / project](https://arxiv.org/html/2608.22990v1) | [Figure](https://arxiv.org/html/2608.22990v1/figure/main-1-new.png) |
 | /projects/geoflow-slam-plus-teaser.webp | [Paper / project](https://arxiv.org/html/2606.22051v1) | [Figure](https://arxiv.org/html/2606.22051v1/geoflow-slam++.png) |
 | /projects/manisplat-teaser.webp | [Paper / project](https://whhu7.github.io/ManiSplat/) | [Figure](https://whhu7.github.io/ManiSplat/static/images/teaser.png) |

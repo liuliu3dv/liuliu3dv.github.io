@@ -127,8 +127,8 @@
     {
       "label": "Peer review",
       "label_zh": "学术审稿",
-      "content": "Reviewer for conferences including CVPR, NeurIPS, AAAI, and IROS, as well as journals.",
-      "content_zh": "担任 CVPR、NeurIPS、AAAI、IROS 等会议及期刊审稿人。"
+      "content": "Reviewer for conferences including CVPR, NeurIPS, ICLR, AAAI, ICRA, and IROS, as well as journals.",
+      "content_zh": "担任 CVPR、NeurIPS、ICLR、AAAI、ICRA、IROS 等会议及期刊审稿人。"
     }
   ],
   "open_source": [

@@ -141,7 +141,7 @@
       "tags": ["Foundation Model", "World Action Model"],
       "links": [
         { "label": "Project", "url": "https://horizonrobotics.github.io/HWM/" },
-        { "label": "Report Preview", "url": "https://horizonrobotics.github.io/HWM/assets/hwm-0-technical-report-preview.pdf" },
+        { "label": "Report", "url": "https://arxiv.org/abs/2612.24933" },
         { "label": "GitHub", "url": "https://github.com/HorizonRobotics/HWM" },
         { "label": "Models", "url": "https://huggingface.co/collections/HorizonRobotics/hwm" }
       ]
@@ -156,7 +156,7 @@
       "tags": ["3D Spatial Memory", "Multi-Robot Coordination"],
       "links": [
         { "label": "HoloAgent-1", "url": "https://horizonrobotics.github.io/robot_lab/holoagent_1/" },
-        { "label": "Report", "url": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/HoloAgent-1-Technical-Report.pdf" },
+        { "label": "Report", "url": "https://arxiv.org/abs/2612.35204" },
         { "label": "HoloAgent-0", "url": "https://horizonrobotics.github.io/robot_lab/holoagent/" },
         { "label": "Paper", "url": "https://arxiv.org/abs/2606.23565" },
         { "label": "GitHub", "url": "https://github.com/HorizonRobotics/HoloAgent" }
@@ -257,8 +257,8 @@
     },
     {
       "date": "2026.02",
-      "content": "Three papers accepted to CVPR 2026: Uni3R (highlight), 3D-Fixer, and RoboTransfer.",
-      "content_zh": "三篇论文被 CVPR 2026 接收：Uni3R（Highlight）、3D-Fixer 与 RoboTransfer。"
+      "content": "Uni3R (Highlight) and 3D-Fixer were accepted to CVPR 2026. RoboTransfer was accepted to CVPR 2026 Findings.",
+      "content_zh": "Uni3R（Highlight）与 3D-Fixer 被 CVPR 2026 主会接收，RoboTransfer 被 CVPR 2026 Findings 接收。"
     },
     {
       "date": "2025.12",
@@ -283,14 +283,17 @@
   ],
   "papers": [
     {
-      "title": "HWM-0: Scaling Robot Learning through Unified World Modeling",
-      "authors": "Horizon Robotics World Model Team",
-      "venue": "Technical Report Preview",
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "authors": "Xinjiang Wang, Xia Chen, Zhihao Sun, Taojun Ding, Wenhao Hu, Tingyang Xiao, Wei Feng, Yuhan Guo, Haoyi Jiang, Yu Zhong, Wenkang Hu, Jiawei Li, Yiwei Jin, Sicheng Yu, Mengao Zhao, Ziang Li, Chaodong Huang, Hongyu Xie, Xinjie Wang, Sen Wang, Mengchen Ma, Zihao Chen, Zhengmao Sun, Kun Wu, Haoran Wang, Jinchuan Zhang, Wei Xu, Ruigang Yang, Liu Liu, Zhizhong Su",
+      "venue": "Technical Report",
       "year": 2026,
-      "paper_link": "https://horizonrobotics.github.io/HWM/assets/hwm-0-technical-report-preview.pdf",
-      "code_link": "",
+      "paper_link": "https://arxiv.org/abs/2612.24933",
+      "code_link": "https://github.com/HorizonRobotics/HWM",
       "project_page": "https://horizonrobotics.github.io/HWM/",
-      "tags": ["World Action Model", "Robot Learning"],
+      "tags": [
+        "World Action Model",
+        "Robot Learning"
+      ],
       "thumbnail": "/projects/hwm-0-opening-hook-poster.jpg"
     },
     {
@@ -298,8 +301,8 @@
       "authors": "Xiaolin Zhou, Tingyang Xiao, Pengna Li, Jialiang Han, Boyang Yu, Zhijie Ni, Liu Liu, Yucheng Wang, Zhizhong Su",
       "venue": "Technical Report",
       "year": 2026,
-      "paper_link": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/HoloAgent-1-Technical-Report.pdf",
-      "code_link": "",
+      "paper_link": "https://arxiv.org/abs/2612.35204",
+      "code_link": "https://github.com/HorizonRobotics/HoloAgent",
       "project_page": "https://horizonrobotics.github.io/robot_lab/holoagent_1/",
       "tags": [
         "Robot-Use Agent",
@@ -347,6 +350,34 @@
       "summary_zh": "VideoSGR 将跨帧几何与语义一致性作为奖励信号，通过 GRPO 后训练显著提升生成视频的三维一致性，同时保持视觉质量。"
     },
     {
+      "title": "RealMobility-117K: A Realistic Articulated Object Dataset via Aligning Video Motion with 3D Generation",
+      "authors": "Puxin Yan, Hui-Ze Tan, Yuanzheng Zhao, Liu Liu, Hongyi Chen, Badi Li, Ruicheng Zhang, Sicheng Yu, Zhizhong Su, Wei Sui, Yi Ma, Yuan Liu, Yizhou Yu, Shenghua Gao",
+      "venue": "arXiv",
+      "year": 2026,
+      "paper_link": "https://arxiv.org/abs/2611.41540",
+      "code_link": "",
+      "project_page": "",
+      "tags": [
+        "3D Assets",
+        "Articulated Objects",
+        "Dataset"
+      ]
+    },
+    {
+      "title": "Most of the Way There: Turning a Strong Video Prior into an Action-Conditioned World Model",
+      "authors": "Zanyi Wang, Xia Chen, Liu Liu, Xianglong Guo, Dengyang Jiang, Haodong Li, Tingyang Xiao, Wenhao Hu, Zhizhong Su",
+      "venue": "arXiv",
+      "year": 2026,
+      "paper_link": "https://arxiv.org/abs/2611.34435",
+      "code_link": "",
+      "project_page": "https://xmz111.github.io/Dianjing/",
+      "tags": [
+        "World Model",
+        "Video Generation",
+        "Robot Learning"
+      ]
+    },
+    {
       "title": "FabricBench: A Standardized Policy Benchmark for Bimanual Fabric Manipulation with a Contact-Driven Deformable Simulator",
       "authors": "Wenkang Hu, Haoran Wang, Liu Liu, Wenchao Huang, Yiji Chen, Mengao Zhao, Xincheng Tang, Zhengjie Shu, Lai Jiang, Wei Li, Zhendong Wang, Zhizhong Su, Huamin Wang, Ruigang Yang",
       "venue": "ICLR",
@@ -362,6 +393,19 @@
       "thumbnail": "/projects/fabricbench-teaser.webp",
       "summary": "FabricBench uses a contact-driven simulator and 10,000 fabric assets to evaluate how VLA and WAM policies generalize to changes in fabric shape and appearance across six bimanual tasks.",
       "summary_zh": "FabricBench 基于接触力驱动的柔性物体仿真器，提供 1 万个仿真资产和六项双臂操作任务，评测 VLA 与 WAM 对织物形变和外观变化的泛化能力。"
+    },
+    {
+      "title": "GSExplorer: Interactive World Generation with a Persistent 3DGS World State",
+      "authors": "Sicheng Yu, Liu Liu, Xinjie Wang, Xinjiang Wang, Taojun Ding, Wenhao Hu, Beizhen Zhao, Puxin Yan, Zhizhong Su, Hao Wang",
+      "venue": "arXiv",
+      "year": 2026,
+      "paper_link": "https://arxiv.org/abs/2611.01543",
+      "code_link": "",
+      "project_page": "https://3dagentworld.github.io/GSExplorer/",
+      "tags": [
+        "World Generation",
+        "3D Gaussian Splatting"
+      ]
     },
     {
       "title": "Ego4WAM: What Matters When Scaling Egocentric Human Data for Robot Learning?",
@@ -545,8 +589,10 @@
     },
     {
       "title": "3D-Fixer: Coarse-to-Fine In-place Completion for 3D Scenes from a Single Image",
-      "roles": ["project_lead"],
-      "authors": "Zexin Yin, Liu Liu, Xinjie Wang, Wei Sui, Zhizhong Su, Jian Yang, Jin Xie",
+      "roles": [
+        "project_lead"
+      ],
+      "authors": "Ze-Xin Yin, Liu Liu, Xinjie Wang, Wei Sui, Zhizhong Su, Jian Yang, Jin Xie",
       "venue": "CVPR",
       "year": 2026,
       "paper_link": "https://arxiv.org/abs/2604.04406",
@@ -556,18 +602,22 @@
         "3D Scene Completion",
         "Single Image"
       ],
-      "thumbnail": "/projects/3dfixer-teaser.png"
+      "thumbnail": "/projects/3dfixer-teaser.png",
+      "summary": "The revised paper (arXiv v2) includes the corrected evaluation of the MIDI baseline.",
+      "summary_zh": "修订版（arXiv v2）已更正 MIDI 基线的评测结果。"
     },
     {
       "title": "ManiSplat: Manipulation Trajectory Synthesis from Monocular Video via Decoupled 3D Gaussian Splatting",
-      "roles": ["project_lead"],
+      "roles": [
+        "project_lead"
+      ],
       "authors": "Wenhao Hu, Haonan Zhou, Liu Liu, Yun Du, Xinjie Wang, Ziang Li, Zhizhong Su, Gaoang Wang",
       "venue": "IJCAI",
       "year": 2026,
-      "paper_link": "https://arxiv.org/abs/2606.10645",
+      "paper_link": "https://ijcai.org/proceedings/2026/133",
       "thumbnail": "/projects/manisplat-teaser.webp",
-      "code_link": "",
-      "project_page": "",
+      "code_link": "https://github.com/whhu7/ManiSplat-code",
+      "project_page": "https://whhu7.github.io/ManiSplat/",
       "tags": [
         "3D Gaussian Splatting",
         "Digital Twin",
@@ -607,7 +657,7 @@
     },
     {
       "title": "RecurGS: Interactive Scene Modeling via Discrete-State Recurrent Gaussian Fusion",
-      "authors": "Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, Jianfei Dong, Zhizhong Su, Gaoang Wang",
+      "authors": "Wenhao Hu, Haonan Zhou, Zesheng Li, Liu Liu, Jiacheng Dong, Zhizhong Su, Gaoang Wang",
       "venue": "arXiv",
       "year": 2025,
       "paper_link": "https://arxiv.org/abs/2512.18386",
@@ -620,8 +670,8 @@
       "thumbnail": "/projects/recurgs-thumb.png"
     },
     {
-      "title": "TabletopGen: Instance-Level Interactive 3D Tabletop Scene Generation from Text or Single Image",
-      "authors": "Zhihao Wang, Yingfei He, Liang Yang, Wenjie Zou, Hongmin Ma, Liu Liu, Wei Sui, Yujun Guo, Hang Su",
+      "title": "TabletopGen: Tabletop Scene Generation and Interactive Simulation for Robotic Manipulation",
+      "authors": "Ziqian Wang, Yonghao He, Licheng Yang, Wei Zou, Hongxuan Ma, Liu Liu, Wei Sui, Yuxin Guo, Hu Su",
       "venue": "ECCV",
       "year": 2026,
       "paper_link": "https://arxiv.org/abs/2512.01204",
@@ -636,8 +686,10 @@
     },
     {
       "title": "FSR-VLN: Fast and Slow Reasoning for Vision-Language Navigation with Hierarchical Multi-modal Scene Graph",
-      "roles": ["project_lead"],
-      "authors": "Xiaolin Zhou, Tingyang Xiao, Liu Liu, Yucheng Wang, Maiyue Chen, Xinrui Meng, Xinjie Wang, Wei Sui, Zhizhong Su",
+      "roles": [
+        "project_lead"
+      ],
+      "authors": "Xiaolin Zhou, Tingyang Xiao, Liu Liu, Yucheng Wang, Maiyue Chen, Xinrui Meng, Xinjie Wang, Wei Feng, Wei Sui, Zhizhong Su",
       "venue": "arXiv",
       "year": 2025,
       "paper_link": "https://arxiv.org/abs/2509.13733",
@@ -709,11 +761,11 @@
       "thumbnail": "/projects/embodied_gen.mp4"
     },
     {
-      "title": "RoboTransfer: Geometry-Consistent Video Diffusion for Robotic Visual Policy Transfer",
-      "authors": "Liu Liu, Xiaofeng Wang, Guosheng Zhao, Keyu Li, Wenkang Qin, Jiaxiong Qiu, Zheng Zhu, Guan Huang, Zhizhong Su",
+      "title": "RoboTransfer: Controllable Geometry-Consistent Video Diffusion for Manipulation Policy Transfer",
+      "authors": "Liu Liu, Xiaofeng Wang, Guosheng Zhao, Keyu Li, Wenkang Qin, Jiagang Zhu, Jiaxiong Qiu, Guan Huang, Zhizhong Su",
       "venue": "CVPR Findings",
       "year": 2026,
-      "paper_link": "https://arxiv.org/abs/2505.23171",
+      "paper_link": "https://openaccess.thecvf.com/content/CVPR2026F/html/Liu_RoboTransfer_Controllable_Geometry-Consistent_Video_Diffusion_for_Manipulation_Policy_Transfer_CVPRF_2026_paper.html",
       "code_link": "https://github.com/HorizonRobotics/RoboTransfer",
       "project_page": "https://horizonrobotics.github.io/robot_lab/robotransfer/",
       "tags": [
@@ -725,7 +777,7 @@
     },
     {
       "title": "DIPO: Dual-State Images Controlled Articulated Object Generation Powered by Diverse Data",
-      "authors": "Ruqi Wu, Xinjie Wang, Liu Liu, Chunle Guo, Jiaxiong Qiu, Chongyi Li, Lichao Huang, Zhizhong Su, Ming-Ming Cheng",
+      "authors": "Ruiqi Wu, Xinjie Wang, Liu Liu, Chunle Guo, Jiaxiong Qiu, Chongyi Li, Lichao Huang, Zhizhong Su, Ming-Ming Cheng",
       "venue": "NeurIPS",
       "year": 2025,
       "paper_link": "https://arxiv.org/abs/2505.20460",
@@ -739,7 +791,7 @@
       "thumbnail": "/projects/dipo.mp4"
     },
     {
-      "title": "GeoFlow-SLAM: A Robust Tightly-Coupled RGBD-Inertial Fusion SLAM for Dynamic Legged Robotics",
+      "title": "GeoFlow-SLAM: A Robust Tightly-Coupled RGBD-Inertial and Legged Odometry Fusion SLAM for Dynamic Legged Robotics",
       "authors": "Tingyang Xiao, Xiaolin Zhou, Liu Liu, Wei Sui, Wei Feng, Jiaxiong Qiu, Xinjie Wang, Zhizhong Su",
       "venue": "IROS",
       "year": 2025,
